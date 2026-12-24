@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>GeneralUI</title>
+	<link rel="stylesheet" href="css/generalui.css">
+	<script src="js/generalui.js"></script>
+	<script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body>
+	<nav class="navbar">
+		<div class="navbar-inner">
+			<a class="navbar-brand" href="#">GeneralUI</a>
+			<div class="navbar-links">
+				<a class="is-active" href="#buttons">Buttons</a>
+				<a href="#cards">Cards</a>
+				<a href="#forms">Forms</a>
+				<a href="#table">Table</a>
+				<button class="button button--ghost button--sm" data-theme-toggle>Toggle theme</button>
+			</div>
+		</div>
+	</nav>
+
+	<main class="container page-stack">
+		<section id="buttons" class="card">
+			<h2>Buttons</h2>
+			<div class="row">
+				<button class="button button--primary">Primary</button>
+				<button class="button button--secondary">Secondary</button>
+				<button class="button button--ghost">Ghost</button>
+				<button class="button button--danger">Danger</button>
+				<button class="button button--primary button--sm">Small</button>
+				<button class="button button--primary" disabled>Disabled</button>
+			</div>
+		</section>
+
+		<section id="cards">
+			<div class="grid">
+				<div class="card card--interactive"><h3>Card</h3><p class="text-meta">Interactive card with hover.</p>
+					<span class="tag">Tag</span> <span class="tag tag--success">Success</span> <span class="tag tag--warning">Warning</span> <span class="tag tag--danger">Danger</span>
+				</div>
+				<div class="card card--soft"><h3>Soft card</h3><p class="text-meta">Subtle background.</p></div>
+			</div>
+		</section>
+
+		<section class="page-stack">
+			<div class="alert">Info alert</div>
+			<div class="alert alert--success">Success alert</div>
+			<div class="alert alert--warning">Warning alert</div>
+			<div class="alert alert--danger">Danger alert</div>
+		</section>
+
+		<section id="forms" class="card">
+			<h2>Forms</h2>
+			<div class="field"><label for="n">Name</label><input id="n" class="input" placeholder="Your name"></div>
+			<div class="field"><label for="s">Select</label><select id="s" class="select"><option>One</option><option>Two</option></select></div>
+			<div class="field field--error"><label for="e">Email</label><input id="e" class="input" value="invalid"><span class="field-error">Invalid email</span></div>
+			<div class="field"><label for="m">Message</label><textarea id="m" class="textarea"></textarea></div>
+		</section>
+
+		<section id="table" class="card">
+			<h2>HTMX demo</h2>
+			<p class="text-meta">Loads a table from <code>fragments/table.html</code> (run via a local server, e.g. <code>npx serve</code>).</p>
+			<button class="button button--primary" hx-get="fragments/table.html" hx-target="#result" hx-indicator="#spin">
+				Load table <span id="spin" class="spinner htmx-indicator"></span>
+			</button>
+			<div id="result" style="margin-top: var(--space-md)"></div>
+		</section>
+	</main>
+</body>
+</html>
