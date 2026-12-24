@@ -1,0 +1,16 @@
+/* FORM */
+.field { display: flex; flex-direction: column; gap: var(--space-xs); margin-bottom: var(--space-md); }
+.field label { font-size: var(--text-sm); font-weight: var(--font-medium); color: var(--text-title); }
+.input, .select, .textarea {
+	width: 100%; font: inherit; font-size: var(--text-sm); color: var(--text-body);
+	background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+	padding: var(--space-sm) var(--space-md);
+	transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.textarea { min-height: 6rem; resize: vertical; }
+.input:hover, .select:hover, .textarea:hover { border-color: var(--border-hover); }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-ring); }
+.input:disabled, .select:disabled, .textarea:disabled { opacity: .5; cursor: not-allowed; }
+.field--error .input, .field--error .select, .field--error .textarea { border-color: var(--danger); }
+.field-error { font-size: var(--text-xs); color: var(--danger); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }

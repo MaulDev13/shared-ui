@@ -1,0 +1,23 @@
+/* ACCORDION
+   <div class="accordion" data-accordion>            (add data-accordion-multiple to allow several open)
+     <div class="accordion__item card">
+       <button class="accordion__trigger" aria-expanded="false" aria-controls="p1" data-accordion-trigger>
+         Title <span class="accordion__icon" aria-hidden="true"></span>
+       </button>
+       <div id="p1" class="accordion__panel hidden">...</div>
+     </div>
+   </div>
+   Open state: .accordion__item.is-open (set by generalui.js). */
+.accordion { display: flex; flex-direction: column; gap: var(--space-md); }
+.accordion__item { margin-bottom: 0 !important; }
+.accordion__trigger {
+	display: flex; align-items: center; gap: var(--space-sm); width: 100%;
+	background: none; border: none; padding: 0; font: inherit; text-align: left;
+	color: var(--text-title); font-weight: var(--font-semibold); cursor: pointer;
+}
+.accordion__trigger:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; border-radius: var(--radius-sm); }
+.accordion__icon { margin-left: auto; color: var(--text-meta); transition: transform var(--transition-fast); }
+.accordion__icon::before { content: "\25BC"; font-size: var(--text-xs); }
+.accordion__item.is-open { border-color: var(--primary); }
+.accordion__item.is-open .accordion__icon { transform: rotate(180deg); color: var(--primary); }
+.accordion__panel { margin-top: var(--space-md); }

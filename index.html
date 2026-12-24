@@ -4,25 +4,38 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>GeneralUI</title>
-	<link rel="stylesheet" href="css/generalui.css">
-	<script src="js/generalui.js"></script>
-	<script src="https://unpkg.com/htmx.org@2.0.4"></script>
+	<!-- 1. Pre-paint theme: inline, before the stylesheet, so there is no flash.
+	        Key must match <html data-theme-key> (default "gui-theme"). -->
+	<script>try{var t=localStorage.getItem("gui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+	<!-- 2. Styles. Run "npm run build" first; for a release use the pinned jsDelivr URL (see README). -->
+	<link rel="stylesheet" href="dist/generalui.css">
+	<!-- 3. Behavior: deferred, does not block rendering. -->
+	<script src="dist/generalui.js" defer></script>
+	<script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
 </head>
 <body>
-	<nav class="navbar">
-		<div class="navbar-inner">
-			<a class="navbar-brand" href="#">GeneralUI</a>
-			<div class="navbar-links">
-				<a class="is-active" href="#buttons">Buttons</a>
-				<a href="#cards">Cards</a>
-				<a href="#forms">Forms</a>
-				<a href="#table">Table</a>
-				<button class="button button--ghost button--sm" data-theme-toggle>Toggle theme</button>
+	<nav class="navbar card">
+		<div class="nav-group">
+			<a class="nav-btn is-active" href="#buttons">Buttons</a>
+			<a class="nav-btn" href="#cards">Cards</a>
+			<div class="nav-dropdown">
+				<button class="nav-btn nav-dropdown-toggle" type="button" aria-haspopup="true">
+					More <span class="nav-caret" aria-hidden="true">&#9662;</span>
+				</button>
+				<div class="nav-dropdown-menu" role="menu">
+					<a class="nav-btn nav-dropdown-item" role="menuitem" href="#forms">Forms</a>
+					<span class="nav-dropdown-sep" role="separator"></span>
+					<a class="nav-btn nav-dropdown-item" role="menuitem" href="#table">Table</a>
+					<a class="nav-btn nav-dropdown-item" role="menuitem" href="#accordion">Accordion</a>
+				</div>
 			</div>
+			<button class="nav-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">
+				<span class="theme-toggle-icon" data-theme-icon></span>
+			</button>
 		</div>
 	</nav>
 
-	<main class="container page-stack">
+	<main class="container">
 		<section id="buttons" class="card">
 			<h2>Buttons</h2>
 			<div class="row">
@@ -33,18 +46,29 @@
 				<button class="button button--primary button--sm">Small</button>
 				<button class="button button--primary" disabled>Disabled</button>
 			</div>
+			<p style="margin-top: var(--space-md)"><a class="link" href="#buttons">Underline-reveal link</a></p>
 		</section>
 
-		<section id="cards">
-			<div class="grid">
-				<div class="card card--interactive"><h3>Card</h3><p class="text-meta">Interactive card with hover.</p>
-					<span class="tag">Tag</span> <span class="tag tag--success">Success</span> <span class="tag tag--warning">Warning</span> <span class="tag tag--danger">Danger</span>
-				</div>
-				<div class="card card--soft"><h3>Soft card</h3><p class="text-meta">Subtle background.</p></div>
+		<section id="cards" class="card-group">
+			<div class="card card--interactive"><h3>Card</h3><p class="text-meta">Inside .card-group, no extra margin.</p></div>
+			<div class="card card--soft card--sm"><h3>Soft + small</h3><p class="text-meta">.card--soft .card--sm</p></div>
+		</section>
+
+		<section class="card">
+			<h2>Tags and avatars</h2>
+			<div class="tag-group">
+				<div class="row"><span class="tag-label">Default</span><div class="tag-row"><span class="tag">Neutral</span><span class="tag is-clickable">Clickable</span></div></div>
+				<div class="row"><span class="tag-label">Highlight</span><div class="tag-row"><span class="tag tag--primary">Primary</span><span class="tag is-highlight">is-highlight</span></div></div>
+				<div class="row"><span class="tag-label">Status</span><div class="tag-row"><span class="tag tag--success">Success</span><span class="tag tag--warning">Warning</span><span class="tag tag--danger">Danger</span></div></div>
+			</div>
+			<div class="row" style="margin-top: var(--space-md)">
+				<span class="avatar avatar--sm" style="background: var(--primary-soft)"></span>
+				<span class="avatar avatar--md" style="background: var(--primary-soft)"></span>
+				<span class="avatar avatar--lg" style="background: var(--primary-soft)"></span>
 			</div>
 		</section>
 
-		<section class="page-stack">
+		<section class="card-group">
 			<div class="alert">Info alert</div>
 			<div class="alert alert--success">Success alert</div>
 			<div class="alert alert--warning">Warning alert</div>
@@ -60,12 +84,39 @@
 		</section>
 
 		<section id="table" class="card">
+			<h2>Table (sortable, selectable, striped)</h2>
+			<table class="table is-striped is-compact" data-table-select>
+				<thead><tr><th class="sortable">Name</th><th class="sortable">Role</th><th class="sortable">Level</th><th>Status</th></tr></thead>
+				<tbody>
+					<tr class="is-clickable"><td>Carol</td><td>DevOps</td><td>7</td><td class="is-danger">Offline</td></tr>
+					<tr class="is-clickable"><td>Alice</td><td>Backend</td><td>10</td><td class="is-success">Active</td></tr>
+					<tr class="is-clickable"><td>Bob</td><td>Frontend</td><td>9</td><td class="is-warning">Away</td></tr>
+				</tbody>
+			</table>
+		</section>
+
+		<section class="card">
 			<h2>HTMX demo</h2>
-			<p class="text-meta">Loads a table from <code>fragments/table.html</code> (run via a local server, e.g. <code>npx serve</code>).</p>
+			<p class="text-meta">Loads a table from <code>fragments/table.html</code>. Serve the folder (for example <code>npx serve</code>); <code>file://</code> will not work.</p>
 			<button class="button button--primary" hx-get="fragments/table.html" hx-target="#result" hx-indicator="#spin">
 				Load table <span id="spin" class="spinner htmx-indicator"></span>
 			</button>
 			<div id="result" style="margin-top: var(--space-md)"></div>
+		</section>
+
+		<section id="accordion" class="accordion" data-accordion>
+			<div class="accordion__item card">
+				<button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="acc-1" data-accordion-trigger>
+					First item <span class="accordion__icon" aria-hidden="true"></span>
+				</button>
+				<div id="acc-1" class="accordion__panel hidden"><p>Only one item is open at a time.</p></div>
+			</div>
+			<div class="accordion__item card">
+				<button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="acc-2" data-accordion-trigger>
+					Second item <span class="accordion__icon" aria-hidden="true"></span>
+				</button>
+				<div id="acc-2" class="accordion__panel hidden"><p>Opening this closes the first.</p></div>
+			</div>
 		</section>
 	</main>
 </body>

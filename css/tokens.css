@@ -1,27 +1,43 @@
-/* TOKENS: light default, dark via [data-theme="dark"] or system preference */
+/* TOKENS
+   One palette, written as light-dark(light, dark).
+   Needs a 2024+ browser (Chrome 123, Safari 17.5, Firefox 120).
+   Theme: follows the OS, or is forced with <html data-theme="light|dark">. */
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
 :root {
-	--bg: #f6f8fb;
-	--surface: #ffffff;
-	--surface-soft: #f1f5f9;
-	--surface-hover: #e8eef5;
-	--border: #e2e8f0;
-	--border-hover: #cbd5e1;
+	/* surfaces */
+	--bg: light-dark(#f6f8fb, #0b1120);
+	--surface: light-dark(#ffffff, #111827);
+	--surface-soft: light-dark(#f1f5f9, #1e293b);
+	--surface-hover: light-dark(#e8eef5, #273449);
+	--surface-translucent: light-dark(rgba(246, 248, 251, .85), rgba(11, 17, 32, .85));
+	--border: light-dark(#e2e8f0, #273449);
+	--border-hover: light-dark(#cbd5e1, #334155);
+	--border-focus: light-dark(#99f6e4, #0f766e);
 
-	--text-title: #0f172a;
-	--text-body: #1e293b;
-	--text-meta: #64748b;
-	--text-invert: #ffffff;
+	/* text */
+	--text-title: light-dark(#0f172a, #f1f5f9);
+	--text-body: light-dark(#1e293b, #cbd5e1);
+	--text-meta: light-dark(#64748b, #94a3b8);
+	--text-invert: light-dark(#ffffff, #0b1120);
 
-	--primary: #14b8a6;
-	--primary-hover: #0d9488;
-	--primary-active: #0f766e;
-	--primary-soft: rgba(20, 184, 166, .08);
-	--primary-ring: rgba(20, 184, 166, .25);
+	/* primary */
+	--primary: light-dark(#14b8a6, #2dd4bf);
+	--primary-hover: light-dark(#0d9488, #5eead4);
+	--primary-active: light-dark(#0f766e, #99f6e4);
+	--primary-soft: light-dark(rgba(20, 184, 166, .08), rgba(45, 212, 191, .12));
+	--primary-ring: light-dark(rgba(20, 184, 166, .25), rgba(45, 212, 191, .30));
+	--primary-highlight: light-dark(rgba(20, 184, 166, .12), rgba(45, 212, 191, .18));
 
+	/* status */
 	--success: #10b981;
 	--warning: #f59e0b;
 	--danger: #ef4444;
 
+	/* spacing */
+	--space-2xs: .125rem;
 	--space-xs: .25rem;
 	--space-sm: .4375rem;
 	--space-md: .875rem;
@@ -29,6 +45,7 @@
 	--space-xl: 1.5rem;
 	--space-2xl: 2.25rem;
 
+	/* typography */
 	--font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 	--text-xs: .75rem;
 	--text-sm: .875rem;
@@ -39,62 +56,28 @@
 	--font-regular: 400;
 	--font-medium: 500;
 	--font-semibold: 600;
+	--font-bold: 700;
 	--leading-tight: 1.15;
 	--leading-normal: 1.45;
+	--leading-relaxed: 1.6;
 
+	/* radius */
 	--radius-sm: .5rem;
 	--radius-md: .75rem;
 	--radius-lg: 1rem;
 	--radius-full: 999px;
 
-	--shadow-sm: 0 1px 2px rgba(15, 23, 42, .04);
-	--shadow-md: 0 4px 12px rgba(15, 23, 42, .06);
-	--shadow-lg: 0 10px 24px rgba(15, 23, 42, .08);
+	/* shadows */
+	--shadow-sm: 0 1px 2px light-dark(rgba(15, 23, 42, .04), rgba(0, 0, 0, .40));
+	--shadow-md: 0 4px 12px light-dark(rgba(15, 23, 42, .06), rgba(0, 0, 0, .45));
+	--shadow-lg: 0 10px 24px light-dark(rgba(15, 23, 42, .08), rgba(0, 0, 0, .55));
 
+	/* layout */
+	--container-sm: 640px;
+	--container-md: 768px;
+	--container-lg: 1024px;
+
+	/* motion */
 	--transition-fast: 160ms ease;
 	--transition-normal: 240ms ease;
-}
-
-:root[data-theme="dark"] {
-	--bg: #0b1120;
-	--surface: #111827;
-	--surface-soft: #1e293b;
-	--surface-hover: #273449;
-	--border: #273449;
-	--border-hover: #334155;
-	--text-title: #f1f5f9;
-	--text-body: #cbd5e1;
-	--text-meta: #94a3b8;
-	--text-invert: #0b1120;
-	--primary: #2dd4bf;
-	--primary-hover: #5eead4;
-	--primary-active: #99f6e4;
-	--primary-soft: rgba(45, 212, 191, .12);
-	--primary-ring: rgba(45, 212, 191, .30);
-	--shadow-sm: 0 1px 2px rgba(0, 0, 0, .40);
-	--shadow-md: 0 4px 12px rgba(0, 0, 0, .45);
-	--shadow-lg: 0 10px 24px rgba(0, 0, 0, .55);
-}
-
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) {
-		--bg: #0b1120;
-		--surface: #111827;
-		--surface-soft: #1e293b;
-		--surface-hover: #273449;
-		--border: #273449;
-		--border-hover: #334155;
-		--text-title: #f1f5f9;
-		--text-body: #cbd5e1;
-		--text-meta: #94a3b8;
-		--text-invert: #0b1120;
-		--primary: #2dd4bf;
-		--primary-hover: #5eead4;
-		--primary-active: #99f6e4;
-		--primary-soft: rgba(45, 212, 191, .12);
-		--primary-ring: rgba(45, 212, 191, .30);
-		--shadow-sm: 0 1px 2px rgba(0, 0, 0, .40);
-		--shadow-md: 0 4px 12px rgba(0, 0, 0, .45);
-		--shadow-lg: 0 10px 24px rgba(0, 0, 0, .55);
-	}
 }

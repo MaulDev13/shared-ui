@@ -1,0 +1,24 @@
+/* BUTTON
+   No base border (matches mauldev13.github.io). Only .button--secondary has a 1px border. */
+.button {
+	display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+	border: none; border-radius: var(--radius-sm);
+	padding: var(--space-sm) var(--space-md);
+	font: inherit; font-size: var(--text-sm); font-weight: var(--font-medium); line-height: 1;
+	cursor: pointer; text-decoration: none;
+	transition: background-color var(--transition-fast), border-color var(--transition-fast),
+		box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+.button:hover { text-decoration: none; }
+.button--primary { background: var(--primary); color: var(--text-invert); box-shadow: var(--shadow-sm); }
+.button--primary:hover { background: var(--primary-hover); color: var(--text-invert); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.button--primary:active { background: var(--primary-active); transform: translateY(0); }
+.button--secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text-body); }
+.button--secondary:hover { background: var(--surface-soft); border-color: var(--border-hover); color: var(--text-body); }
+.button--ghost { background: transparent; color: var(--text-meta); }
+.button--ghost:hover { background: var(--primary-soft); color: var(--text-title); }
+.button--danger { background: var(--danger); color: var(--text-invert); }
+.button--danger:hover { filter: brightness(.92); color: var(--text-invert); }
+.button--sm { padding: .25rem .5rem; font-size: var(--text-xs); }
+.button--lg { padding: 1rem 1.5rem; font-size: var(--text-md); }
+.button:disabled, .button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }

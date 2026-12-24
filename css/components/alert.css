@@ -1,0 +1,9 @@
+/* ALERT */
+.alert {
+	padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm);
+	border: 1px solid var(--border); border-left: 4px solid var(--primary);
+	background: var(--surface); font-size: var(--text-sm);
+}
+.alert--success { border-left-color: var(--success); }
+.alert--warning { border-left-color: var(--warning); }
+.alert--danger { border-left-color: var(--danger); }

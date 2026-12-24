@@ -1,0 +1,11 @@
+{
+	"name": "generalui",
+	"version": "0.1.0",
+	"description": "Framework-independent UI kit in plain HTML, CSS and JS, built for HTMX.",
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"build": "node scripts/build.mjs"
+	},
+	"repository": "github:MaulDev13/shared-ui"
+}

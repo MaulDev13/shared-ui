@@ -1,0 +1,35 @@
+/* TAG
+   Default is neutral with a border. Teal: .tag--primary (alias .is-highlight). */
+.tag-group { display: flex; flex-direction: column; gap: var(--space-md); }
+.tag-row { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.tag-label { width: 6rem; font-size: var(--text-sm); color: var(--text-meta); padding-top: .35rem; }
+
+.tag {
+	display: inline-flex; align-items: center; justify-content: center;
+	padding: .4rem .75rem;
+	background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-full);
+	font-size: var(--text-sm); font-weight: var(--font-medium); color: var(--text-body);
+	cursor: default;
+	transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+.tag:hover {
+	background: var(--primary-soft); border-color: var(--primary-ring); color: var(--primary-hover);
+	transform: translateY(-1px); box-shadow: var(--shadow-sm);
+}
+.tag:active { transform: translateY(0); box-shadow: none; }
+.tag.is-clickable { cursor: pointer; }
+
+.tag--primary, .tag.is-highlight {
+	background: var(--primary-highlight); border-color: var(--primary-ring); color: var(--primary-active);
+}
+.tag--success { color: var(--success); border-color: color-mix(in srgb, var(--success) 35%, transparent); }
+.tag--warning { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 35%, transparent); }
+.tag--danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, transparent); }
+
+/* Links inside a tag row get the underline-reveal effect */
+.tag-row a { position: relative; display: inline-block; text-decoration: none; color: inherit; }
+.tag-row a::after {
+	content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 2px;
+	background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 250ms ease;
+}
+.tag-row a:hover::after, .tag-row a:focus-visible::after { transform: scaleX(1); }

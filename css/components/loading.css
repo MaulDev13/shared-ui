@@ -1,0 +1,12 @@
+/* LOADING (HTMX friendly) */
+.spinner {
+	display: inline-block; width: 1em; height: 1em;
+	border: 2px solid var(--border-hover); border-top-color: var(--primary);
+	border-radius: 50%; animation: gui-spin .7s linear infinite;
+}
+@keyframes gui-spin { to { transform: rotate(360deg); } }
+
+/* .htmx-indicator is visible only while its request runs */
+.htmx-indicator { opacity: 0; transition: opacity var(--transition-fast); }
+.htmx-request .htmx-indicator, .htmx-request.htmx-indicator { opacity: 1; }
+.htmx-request.is-busy { opacity: .6; pointer-events: none; }
