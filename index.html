@@ -3,14 +3,14 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>GeneralUI</title>
+	<title>shared-ui</title>
 	<!-- 1. Pre-paint theme: inline, before the stylesheet, so there is no flash.
-	        Key must match <html data-theme-key> (default "gui-theme"). -->
-	<script>try{var t=localStorage.getItem("gui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+	        Key must match <html data-theme-key> (default "shared-ui-theme"). -->
+	<script>try{var t=localStorage.getItem("shared-ui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 	<!-- 2. Styles. Run "npm run build" first; for a release use the pinned jsDelivr URL (see README). -->
-	<link rel="stylesheet" href="dist/generalui.css">
+	<link rel="stylesheet" href="dist/shared-ui.css">
 	<!-- 3. Behavior: deferred, does not block rendering. -->
-	<script src="dist/generalui.js" defer></script>
+	<script src="dist/shared-ui.js" defer></script>
 	<script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
 </head>
 <body>
@@ -19,7 +19,7 @@
 			<a class="nav-btn is-active" href="#buttons">Buttons</a>
 			<a class="nav-btn" href="#cards">Cards</a>
 			<div class="nav-dropdown">
-				<button class="nav-btn nav-dropdown-toggle" type="button" aria-haspopup="true">
+				<button class="nav-btn nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
 					More <span class="nav-caret" aria-hidden="true">&#9662;</span>
 				</button>
 				<div class="nav-dropdown-menu" role="menu">

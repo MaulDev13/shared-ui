@@ -1,5 +1,5 @@
 {
-	"name": "generalui",
+	"name": "shared-ui",
 	"version": "0.1.0",
 	"description": "Framework-independent UI kit in plain HTML, CSS and JS, built for HTMX.",
 	"license": "MIT",

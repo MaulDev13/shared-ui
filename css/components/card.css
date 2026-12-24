@@ -6,7 +6,8 @@
 	transition: border-color var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-normal);
 }
 .card-group { display: grid; gap: var(--space-md); margin-bottom: var(--space-md); }
-.card:not(.card-group > .card) { margin-bottom: var(--space-md); }
+/* :where() gives the selector zero specificity, so any rule can override it */
+.card:where(:not(.card-group > .card)) { margin-bottom: var(--space-md); }
 .card--sm { padding: var(--space-sm); }
 .card--soft { background: var(--surface-soft); }
 .card--flat { border: none; box-shadow: none; }

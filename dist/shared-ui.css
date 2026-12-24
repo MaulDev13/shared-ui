@@ -1,7 +1,8 @@
-/*! GeneralUI v0.1.0 | MIT License */
+/*! shared-ui v0.1.0 | MIT License */
 /* TOKENS
    One palette, written as light-dark(light, dark).
-   Needs a 2024+ browser (Chrome 123, Safari 17.5, Firefox 120).
+   Needs a 2024+ browser for dark mode (Chrome 123, Safari 17.5, Firefox 120).
+   Older browsers get the light palette from the @supports fallback at the bottom.
    Theme: follows the OS, or is forced with <html data-theme="light|dark">. */
 :root { color-scheme: light dark; }
 :root[data-theme="light"] { color-scheme: light; }
@@ -83,6 +84,34 @@
 	--transition-normal: 240ms ease;
 }
 
+/* Fallback for browsers without light-dark(): light palette only, so the page stays readable.
+   Keep these values equal to the light side of every light-dark() above. */
+@supports not (color: light-dark(#000, #000)) {
+	:root {
+		--bg: #f6f8fb;
+		--surface: #ffffff;
+		--surface-soft: #f1f5f9;
+		--surface-hover: #e8eef5;
+		--surface-translucent: rgba(246, 248, 251, .85);
+		--border: #e2e8f0;
+		--border-hover: #cbd5e1;
+		--border-focus: #99f6e4;
+		--text-title: #0f172a;
+		--text-body: #1e293b;
+		--text-meta: #64748b;
+		--text-invert: #ffffff;
+		--primary: #14b8a6;
+		--primary-hover: #0d9488;
+		--primary-active: #0f766e;
+		--primary-soft: rgba(20, 184, 166, .08);
+		--primary-ring: rgba(20, 184, 166, .25);
+		--primary-highlight: rgba(20, 184, 166, .12);
+		--shadow-sm: 0 1px 2px rgba(15, 23, 42, .04);
+		--shadow-md: 0 4px 12px rgba(15, 23, 42, .06);
+		--shadow-lg: 0 10px 24px rgba(15, 23, 42, .08);
+	}
+}
+
 /* BASE + TYPOGRAPHY + LAYOUT + UTILITIES */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -162,7 +191,8 @@ p { margin-bottom: var(--space-md); }
 	transition: border-color var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-normal);
 }
 .card-group { display: grid; gap: var(--space-md); margin-bottom: var(--space-md); }
-.card:not(.card-group > .card) { margin-bottom: var(--space-md); }
+/* :where() gives the selector zero specificity, so any rule can override it */
+.card:where(:not(.card-group > .card)) { margin-bottom: var(--space-md); }
 .card--sm { padding: var(--space-sm); }
 .card--soft { background: var(--surface-soft); }
 .card--flat { border: none; box-shadow: none; }
@@ -226,7 +256,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
    Self-contained: put class "table" on the <table>. There is no wrapper element.
    (Under 768px the table itself scrolls horizontally.)
    Modifiers: .is-striped, .is-compact. Row: .is-clickable, .selected.
-   Header: th.sortable (+ .asc / .desc, set by generalui.js). Cells: .is-success/.is-warning/.is-danger. */
+   Header: th.sortable (+ .asc / .desc, set by shared-ui.js). Cells: .is-success/.is-warning/.is-danger. */
 .table {
 	width: 100%; border-collapse: separate; border-spacing: 0;
 	font-family: var(--font-sans); font-size: var(--text-sm); color: var(--text-body);
@@ -317,8 +347,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
 /* HTMX states */
 .table.htmx-request { opacity: .6; pointer-events: none; filter: grayscale(.1); }
 tr.htmx-swapping { opacity: 0; transform: translateY(4px); transition: opacity var(--transition-fast), transform var(--transition-fast); }
-tr.htmx-added { animation: gui-table-fade var(--transition-normal); }
-@keyframes gui-table-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+tr.htmx-added { animation: sui-table-fade var(--transition-normal); }
+@keyframes sui-table-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 768px) {
 	.table { display: block; overflow-x: auto; white-space: nowrap; }
@@ -352,7 +382,9 @@ tr.htmx-added { animation: gui-table-fade var(--transition-normal); }
 .nav-btn:hover { color: var(--text-title); text-decoration: none; }
 .nav-btn.is-active { color: var(--primary); font-weight: var(--font-semibold); }
 
-/* Dropdown: opens on hover or keyboard focus, no JS */
+/* Dropdown: opens on click/tap (.is-open, set by shared-ui.js), and also on hover or
+   keyboard focus for devices that really hover. Touch devices rely on click only, because
+   a tap leaves sticky :hover/:focus-within that would stop the menu from closing. */
 .nav-dropdown { position: relative; display: inline-flex; }
 .nav-dropdown-toggle { display: inline-flex; align-items: center; gap: var(--space-2xs); }
 .nav-caret { font-size: var(--text-xs); transition: transform var(--transition-fast); }
@@ -367,10 +399,14 @@ tr.htmx-added { animation: gui-table-fade var(--transition-normal); }
 	opacity: 0; visibility: hidden; pointer-events: none;
 	transition: opacity var(--transition-fast), visibility var(--transition-fast);
 }
-.nav-dropdown:hover .nav-dropdown-menu,
-.nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; }
-.nav-dropdown:hover .nav-caret,
-.nav-dropdown:focus-within .nav-caret { transform: rotate(180deg); }
+.nav-dropdown.is-open .nav-dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; }
+.nav-dropdown.is-open .nav-caret { transform: rotate(180deg); }
+@media (hover: hover) {
+	.nav-dropdown:hover .nav-dropdown-menu,
+	.nav-dropdown:focus-within .nav-dropdown-menu { opacity: 1; visibility: visible; pointer-events: auto; }
+	.nav-dropdown:hover .nav-caret,
+	.nav-dropdown:focus-within .nav-caret { transform: rotate(180deg); }
+}
 .nav-dropdown-item { text-align: center; padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-sm); white-space: nowrap; }
 .nav-dropdown-item:hover { background: var(--surface-hover); }
 .nav-dropdown-sep { display: block; height: 1px; margin: var(--space-2xs) 0; background: var(--border); }
@@ -430,28 +466,36 @@ tr.htmx-added { animation: gui-table-fade var(--transition-normal); }
        <div id="p1" class="accordion__panel hidden">...</div>
      </div>
    </div>
-   Open state: .accordion__item.is-open (set by generalui.js). */
+   Open state: .accordion__item.is-open (set by shared-ui.js). */
 .accordion { display: flex; flex-direction: column; gap: var(--space-md); }
-.accordion__item { margin-bottom: 0 !important; }
+.accordion__item { margin-bottom: 0; }
 .accordion__trigger {
 	display: flex; align-items: center; gap: var(--space-sm); width: 100%;
-	background: none; border: none; padding: 0; font: inherit; text-align: left;
+	background: none; border: none; font: inherit; text-align: left;
 	color: var(--text-title); font-weight: var(--font-semibold); cursor: pointer;
+	/* negative margin cancels the padding, so the hover area reaches the card edge */
+	padding: var(--space-md);
+	margin: calc(-1 * var(--space-md));
+	width: calc(100% + 2 * var(--space-md));
+	border-radius: var(--radius-md);
+	transition: background-color var(--transition-fast), color var(--transition-fast);
 }
-.accordion__trigger:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; border-radius: var(--radius-sm); }
+.accordion__trigger:hover { background: var(--primary-soft); color: var(--primary); }
+.accordion__trigger:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+.accordion__item.is-open > .accordion__trigger { color: var(--primary); }
 .accordion__icon { margin-left: auto; color: var(--text-meta); transition: transform var(--transition-fast); }
 .accordion__icon::before { content: "\25BC"; font-size: var(--text-xs); }
 .accordion__item.is-open { border-color: var(--primary); }
 .accordion__item.is-open .accordion__icon { transform: rotate(180deg); color: var(--primary); }
-.accordion__panel { margin-top: var(--space-md); }
+.accordion__panel { margin-top: var(--space-lg); }
 
 /* LOADING (HTMX friendly) */
 .spinner {
 	display: inline-block; width: 1em; height: 1em;
 	border: 2px solid var(--border-hover); border-top-color: var(--primary);
-	border-radius: 50%; animation: gui-spin .7s linear infinite;
+	border-radius: 50%; animation: sui-spin .7s linear infinite;
 }
-@keyframes gui-spin { to { transform: rotate(360deg); } }
+@keyframes sui-spin { to { transform: rotate(360deg); } }
 
 /* .htmx-indicator is visible only while its request runs */
 .htmx-indicator { opacity: 0; transition: opacity var(--transition-fast); }

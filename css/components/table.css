@@ -2,7 +2,7 @@
    Self-contained: put class "table" on the <table>. There is no wrapper element.
    (Under 768px the table itself scrolls horizontally.)
    Modifiers: .is-striped, .is-compact. Row: .is-clickable, .selected.
-   Header: th.sortable (+ .asc / .desc, set by generalui.js). Cells: .is-success/.is-warning/.is-danger. */
+   Header: th.sortable (+ .asc / .desc, set by shared-ui.js). Cells: .is-success/.is-warning/.is-danger. */
 .table {
 	width: 100%; border-collapse: separate; border-spacing: 0;
 	font-family: var(--font-sans); font-size: var(--text-sm); color: var(--text-body);
@@ -93,8 +93,8 @@
 /* HTMX states */
 .table.htmx-request { opacity: .6; pointer-events: none; filter: grayscale(.1); }
 tr.htmx-swapping { opacity: 0; transform: translateY(4px); transition: opacity var(--transition-fast), transform var(--transition-fast); }
-tr.htmx-added { animation: gui-table-fade var(--transition-normal); }
-@keyframes gui-table-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+tr.htmx-added { animation: sui-table-fade var(--transition-normal); }
+@keyframes sui-table-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
 @media (max-width: 768px) {
 	.table { display: block; overflow-x: auto; white-space: nowrap; }

@@ -2,9 +2,9 @@
 .spinner {
 	display: inline-block; width: 1em; height: 1em;
 	border: 2px solid var(--border-hover); border-top-color: var(--primary);
-	border-radius: 50%; animation: gui-spin .7s linear infinite;
+	border-radius: 50%; animation: sui-spin .7s linear infinite;
 }
-@keyframes gui-spin { to { transform: rotate(360deg); } }
+@keyframes sui-spin { to { transform: rotate(360deg); } }
 
 /* .htmx-indicator is visible only while its request runs */
 .htmx-indicator { opacity: 0; transition: opacity var(--transition-fast); }

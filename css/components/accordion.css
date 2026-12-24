@@ -7,17 +7,25 @@
        <div id="p1" class="accordion__panel hidden">...</div>
      </div>
    </div>
-   Open state: .accordion__item.is-open (set by generalui.js). */
+   Open state: .accordion__item.is-open (set by shared-ui.js). */
 .accordion { display: flex; flex-direction: column; gap: var(--space-md); }
-.accordion__item { margin-bottom: 0 !important; }
+.accordion__item { margin-bottom: 0; }
 .accordion__trigger {
 	display: flex; align-items: center; gap: var(--space-sm); width: 100%;
-	background: none; border: none; padding: 0; font: inherit; text-align: left;
+	background: none; border: none; font: inherit; text-align: left;
 	color: var(--text-title); font-weight: var(--font-semibold); cursor: pointer;
+	/* negative margin cancels the padding, so the hover area reaches the card edge */
+	padding: var(--space-md);
+	margin: calc(-1 * var(--space-md));
+	width: calc(100% + 2 * var(--space-md));
+	border-radius: var(--radius-md);
+	transition: background-color var(--transition-fast), color var(--transition-fast);
 }
-.accordion__trigger:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; border-radius: var(--radius-sm); }
+.accordion__trigger:hover { background: var(--primary-soft); color: var(--primary); }
+.accordion__trigger:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+.accordion__item.is-open > .accordion__trigger { color: var(--primary); }
 .accordion__icon { margin-left: auto; color: var(--text-meta); transition: transform var(--transition-fast); }
 .accordion__icon::before { content: "\25BC"; font-size: var(--text-xs); }
 .accordion__item.is-open { border-color: var(--primary); }
 .accordion__item.is-open .accordion__icon { transform: rotate(180deg); color: var(--primary); }
-.accordion__panel { margin-top: var(--space-md); }
+.accordion__panel { margin-top: var(--space-lg); }

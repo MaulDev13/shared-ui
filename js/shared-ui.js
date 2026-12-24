@@ -1,9 +1,9 @@
-/* GeneralUI: theme toggle. No dependencies. HTMX-safe (uses event delegation). */
+/* shared-ui: theme toggle. No dependencies. HTMX-safe (uses event delegation). */
 (function () {
 	"use strict";
 	var root = document.documentElement;
-	// Storage key is configurable: <html data-theme-key="theme">. Default: "gui-theme".
-	var KEY = root.getAttribute("data-theme-key") || "gui-theme";
+	// Storage key is configurable: <html data-theme-key="theme">. Default: "shared-ui-theme".
+	var KEY = root.getAttribute("data-theme-key") || "shared-ui-theme";
 	var mq = window.matchMedia("(prefers-color-scheme: dark)");
 
 	function stored() {
@@ -146,5 +146,48 @@
 		}
 	});
 
-	window.GeneralUI = { setTheme: setTheme, getTheme: current };
+	/* ---------------------------------------------------------
+	   Nav dropdown: click/tap toggles .is-open and aria-expanded.
+	   Closes on outside click, on Esc, and after choosing an item.
+	   --------------------------------------------------------- */
+	function setDropdown(dd, open) {
+		dd.classList.toggle("is-open", open);
+		var t = dd.querySelector(".nav-dropdown-toggle");
+		if (t) t.setAttribute("aria-expanded", open ? "true" : "false");
+	}
+
+	function closeDropdowns(except) {
+		var all = document.querySelectorAll(".nav-dropdown.is-open");
+		for (var i = 0; i < all.length; i++) {
+			if (all[i] !== except) setDropdown(all[i], false);
+		}
+	}
+
+	document.addEventListener("click", function (e) {
+		var toggle = e.target.closest(".nav-dropdown-toggle");
+		if (toggle) {
+			var dd = toggle.closest(".nav-dropdown");
+			var willOpen = !dd.classList.contains("is-open");
+			closeDropdowns(dd);
+			setDropdown(dd, willOpen);
+			return;
+		}
+		// Any other click (outside, or on a menu item) closes all open menus.
+		// Blur after choosing an item so :focus-within does not keep the menu open.
+		closeDropdowns(null);
+		if (e.target.closest(".nav-dropdown-item") && document.activeElement) {
+			document.activeElement.blur();
+		}
+	});
+
+	document.addEventListener("keydown", function (e) {
+		if (e.key !== "Escape") return;
+		var open = document.querySelector(".nav-dropdown.is-open");
+		if (!open) return;
+		var t = open.querySelector(".nav-dropdown-toggle");
+		closeDropdowns(null);
+		if (t) t.focus();
+	});
+
+	window.SharedUI = { setTheme: setTheme, getTheme: current };
 })();

@@ -1,6 +1,7 @@
 /* TOKENS
    One palette, written as light-dark(light, dark).
-   Needs a 2024+ browser (Chrome 123, Safari 17.5, Firefox 120).
+   Needs a 2024+ browser for dark mode (Chrome 123, Safari 17.5, Firefox 120).
+   Older browsers get the light palette from the @supports fallback at the bottom.
    Theme: follows the OS, or is forced with <html data-theme="light|dark">. */
 :root { color-scheme: light dark; }
 :root[data-theme="light"] { color-scheme: light; }
@@ -80,4 +81,32 @@
 	/* motion */
 	--transition-fast: 160ms ease;
 	--transition-normal: 240ms ease;
+}
+
+/* Fallback for browsers without light-dark(): light palette only, so the page stays readable.
+   Keep these values equal to the light side of every light-dark() above. */
+@supports not (color: light-dark(#000, #000)) {
+	:root {
+		--bg: #f6f8fb;
+		--surface: #ffffff;
+		--surface-soft: #f1f5f9;
+		--surface-hover: #e8eef5;
+		--surface-translucent: rgba(246, 248, 251, .85);
+		--border: #e2e8f0;
+		--border-hover: #cbd5e1;
+		--border-focus: #99f6e4;
+		--text-title: #0f172a;
+		--text-body: #1e293b;
+		--text-meta: #64748b;
+		--text-invert: #ffffff;
+		--primary: #14b8a6;
+		--primary-hover: #0d9488;
+		--primary-active: #0f766e;
+		--primary-soft: rgba(20, 184, 166, .08);
+		--primary-ring: rgba(20, 184, 166, .25);
+		--primary-highlight: rgba(20, 184, 166, .12);
+		--shadow-sm: 0 1px 2px rgba(15, 23, 42, .04);
+		--shadow-md: 0 4px 12px rgba(15, 23, 42, .06);
+		--shadow-lg: 0 10px 24px rgba(15, 23, 42, .08);
+	}
 }
