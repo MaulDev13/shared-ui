@@ -16,7 +16,8 @@ const sources = [
 	"tokens", "themes", "base",
 	"components/button", "components/card", "components/tag", "components/form",
 	"components/table", "components/alert", "components/navbar", "components/avatar",
-	"components/link", "components/accordion", "components/loading",
+	"components/link", "components/accordion", "components/quote", "components/footer",
+	"components/loading",
 ];
 
 const { version } = JSON.parse(read("package.json"));

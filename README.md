@@ -54,20 +54,23 @@ Only the accent tokens change (`--primary*`, `--border-focus`). Surfaces, text a
 | --- | --- |
 | Layout | `.container`, `.content-center`, `.page-stack`, `.row`, `.grid`, `.hidden`, `.prose` |
 | Button | `.button` + `--primary` `--secondary` `--ghost` `--danger`, `--sm` `--lg` |
-| Card | `.card` + `--sm` `--soft` `--flat` `--interactive`, `.is-active`, `.card-group` |
+| Card | `.card` + `--sm` `--soft` `--flat` `--interactive`, `.is-active`, `.card-group`, `.card--clip` (hide overflow; `min-width: 0` is already the default) |
 | Tag | `.tag` (neutral), `--primary` / `.is-highlight`, `--success` `--warning` `--danger`, `.tag-row`, `.tag-group`, `.tag-label` |
 | Avatar | `.avatar` + `--sm` `--md` `--lg` `--xl`, `.avatar-group` |
 | Navbar | `.navbar.card` > `.nav-group` > `.nav-btn` (`.is-active`), `.nav-dropdown` (`-toggle`, `-menu`, `-item`, `-sep`, `.nav-caret`); opens on click/tap, Esc and outside click close it, hover/focus also open it on devices that hover |
 | Link | `.link` (underline reveal) |
 | Form | `.field`, `.input`, `.select`, `.textarea`, `.field--error`, `.field-error` |
-| Table | `.table` + `.is-striped` `.is-compact`; `th.sortable`; `tr.is-clickable` `tr.selected`; cells `.is-success` `.is-warning` `.is-danger` |
-| Accordion | `.accordion`, `.accordion__item`, `__trigger`, `__icon`, `__panel`; `.is-open` |
+| Table | `.table` + `.is-striped` `.is-compact`; `th.sortable`; `tr.is-clickable` `tr.selected`; cells `.is-success` `.is-warning` `.is-danger`; optional `.table-wrapper` around the table |
+| Accordion | `.accordion`, `.accordion__item`, `__trigger`, `__icon`, `__panel`; `.is-open`; add `.accordion__body` inside the panel for a CSS-only open/close animation |
+| Quote | `.quote` or any `<blockquote>` inside `.prose`; `<cite>` for the author |
+| Footer | `.footer` |
 | Alert | `.alert` + `--success` `--warning` `--danger` |
 | Loading | `.spinner`, `.htmx-indicator`, `.is-busy`; table `htmx-request` / `htmx-swapping` / `htmx-added` states |
 
 ### Decisions on name collisions
 
 - **`.tag`**: neutral with a border by default. Teal is opt-in via `.tag--primary` or `.is-highlight`.
+- **`.table-wrapper`**: optional. `<div class="table-wrapper"><table class="table">` puts the border, radius and shadow on the wrapper and scrolls sideways when the table is wide; the table drops its own frame. Existing `<div class="table-wrapper">` markup needs no change. Without a wrapper, the table scrolls itself under 768px.
 - **`.table`**: self-contained. Put the class on `<table>`; there is no `.table-wrap`. Below 768px the table itself scrolls horizontally. Plain `<button>` inside cells is restyled as a quiet icon button; `.button` inside cells keeps its own style.
 - **`.navbar`**: the card style with `.nav-group` / `.nav-btn` / `.nav-dropdown`. The earlier `.navbar-inner` / `.navbar-links` variant was removed.
 - **`.card`**: a standalone card has `margin-bottom: var(--space-md)`. Cards inside `.card-group` do not (the group's gap spaces them).

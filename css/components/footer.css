@@ -1,0 +1,11 @@
+/* FOOTER
+   <footer class="footer">...</footer> */
+.footer {
+	width: 100%;
+	padding: var(--space-sm) 0;
+	text-align: center;
+	font-size: var(--text-xs);
+	color: var(--text-meta);
+}
+.footer a { color: var(--primary); text-decoration: none; }
+.footer a:hover { color: var(--primary-hover); text-decoration: underline; }

@@ -29,3 +29,17 @@
 .accordion__item.is-open { border-color: var(--primary); }
 .accordion__item.is-open .accordion__icon { transform: rotate(180deg); color: var(--primary); }
 .accordion__panel { margin-top: var(--space-lg); }
+
+/* Animated panel (CSS only): wrap the content in .accordion__body and do NOT add .hidden.
+   <div id="p1" class="accordion__panel"><div class="accordion__body">...</div></div>
+   Height animates from 0 to auto via grid rows. Closed content is visibility:hidden,
+   so it is skipped by keyboard and screen readers. Without .accordion__body the panel
+   keeps the plain show/hide behavior (.hidden). */
+.accordion__panel:has(> .accordion__body) {
+	display: grid; grid-template-rows: 0fr; margin-top: 0; visibility: hidden;
+	transition: grid-template-rows var(--transition-normal), margin-top var(--transition-normal), visibility var(--transition-normal);
+}
+.accordion__item.is-open > .accordion__panel:has(> .accordion__body) {
+	grid-template-rows: 1fr; margin-top: var(--space-lg); visibility: visible;
+}
+.accordion__body { overflow: hidden; min-height: 0; }

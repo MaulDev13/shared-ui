@@ -105,6 +105,17 @@
 		</section>
 
 		<section class="card">
+			<h2>Quote and table wrapper</h2>
+			<blockquote class="quote"><p>Build small, reuse everywhere.</p><cite>shared-ui</cite></blockquote>
+			<div class="table-wrapper">
+				<table class="table is-compact">
+					<thead><tr><th>Name</th><th>Description</th><th>Notes</th></tr></thead>
+					<tbody><tr><td>Wrapped</td><td>The wrapper draws the border and scrolls sideways when the table is wide.</td><td>Optional</td></tr></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="card">
 			<h2>HTMX demo</h2>
 			<p class="text-meta">Loads a table from <code>fragments/table.html</code>. Serve the folder (for example <code>npx serve</code>); <code>file://</code> will not work.</p>
 			<button class="button button--primary" hx-get="fragments/table.html" hx-target="#result" hx-indicator="#spin">
@@ -118,15 +129,16 @@
 				<button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="acc-1" data-accordion-trigger>
 					First item <span class="accordion__icon" aria-hidden="true"></span>
 				</button>
-				<div id="acc-1" class="accordion__panel hidden"><p>Only one item is open at a time.</p></div>
+				<div id="acc-1" class="accordion__panel"><div class="accordion__body"><p>Animated panel (CSS only). Only one item is open at a time.</p></div></div>
 			</div>
 			<div class="accordion__item card">
 				<button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="acc-2" data-accordion-trigger>
 					Second item <span class="accordion__icon" aria-hidden="true"></span>
 				</button>
-				<div id="acc-2" class="accordion__panel hidden"><p>Opening this closes the first.</p></div>
+				<div id="acc-2" class="accordion__panel hidden"><p>Plain panel (.hidden, no animation). Opening this closes the first.</p></div>
 			</div>
 		</section>
 	</main>
+	<footer class="footer">shared-ui &middot; MIT License</footer>
 </body>
 </html>
