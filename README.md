@@ -10,11 +10,11 @@ Pick one source for the two URLs below (`shared-ui.min.css` and `shared-ui.js`):
 
 | Source | Base URL | Version |
 | --- | --- | --- |
-| GitHub Pages | `https://mauldev13.github.io/shared-ui/dist/` | always the latest `main` |
-| jsDelivr (pinned) | `https://cdn.jsdelivr.net/gh/MaulDev13/shared-ui@v0.1.0/dist/` | fixed to the tag, never changes |
+| GitHub Pages, latest | `https://mauldev13.github.io/shared-ui/dist/` | always the latest `main` |
+| GitHub Pages, pinned | `https://mauldev13.github.io/shared-ui/releases/v0.1.0/` | fixed, never changes |
 | Copy the files | your own `/vendor/shared-ui/` | whatever you copied |
 
-`raw.githubusercontent.com` does not work: it sends the wrong content type for CSS. Do not use `@main` on jsDelivr either, since it caches branches; always use a tag.
+No third-party CDN is used. `raw.githubusercontent.com` does not work: it sends the wrong content type for CSS.
 
 ```html
 <head>
@@ -135,10 +135,10 @@ Pages redeploys in about a minute and always serves `main`. Browsers may cache t
 
 ## Release (versions)
 
-Tag a version so sites can pin it. Bump `version` in `package.json` first.
+A release is a frozen copy in `releases/vX.Y.Z/`, served by GitHub Pages, plus a git tag. Bump `version` in `package.json` first.
 
 ```
-npm run build
+npm run release        # builds dist/ and freezes releases/v0.2.0/ (fails if it already exists)
 git add -A
 git commit -m "Release v0.2.0"
 git tag -a v0.2.0 -m "shared-ui v0.2.0"
@@ -146,7 +146,7 @@ git push origin main
 git push origin v0.2.0
 ```
 
-Use `v0.x.y` while the API can still change, and `v1.0.0` once it is stable. Pinned URLs (jsDelivr) work as soon as the tag is pushed. Never move or reuse a tag; ship a new one.
+Sites pin with `https://mauldev13.github.io/shared-ui/releases/v0.2.0/shared-ui.min.css`. Never edit a folder in `releases/` or reuse a tag; ship a new version. Use `v0.x.y` while the API can still change, and `v1.0.0` once it is stable.
 
 Released: `v0.1.0`.
 
