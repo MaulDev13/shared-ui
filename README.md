@@ -6,7 +6,15 @@ Dark mode needs a 2024+ browser (the palette uses `light-dark()`: Chrome 123, Sa
 
 ## Install
 
-Served straight from GitHub Pages, no third-party CDN. (`raw.githubusercontent.com` does not work: it sends the wrong content type for CSS.)
+Pick one source for the two URLs below (`shared-ui.min.css` and `shared-ui.js`):
+
+| Source | Base URL | Version |
+| --- | --- | --- |
+| GitHub Pages | `https://mauldev13.github.io/shared-ui/dist/` | always the latest `main` |
+| jsDelivr (pinned) | `https://cdn.jsdelivr.net/gh/MaulDev13/shared-ui@v0.1.0/dist/` | fixed to the tag, never changes |
+| Copy the files | your own `/vendor/shared-ui/` | whatever you copied |
+
+`raw.githubusercontent.com` does not work: it sends the wrong content type for CSS. Do not use `@main` on jsDelivr either, since it caches branches; always use a tag.
 
 ```html
 <head>
@@ -20,8 +28,6 @@ Served straight from GitHub Pages, no third-party CDN. (`raw.githubusercontent.c
 	<script src="https://mauldev13.github.io/shared-ui/dist/shared-ui.js" defer></script>
 </head>
 ```
-
-**No network dependency at all:** copy the three files from `dist/` into your site (for example `/vendor/shared-ui/`) and point the `<link>` and `<script>` at them. You then update by copying the files again.
 
 The inline snippet is what prevents the flash. Loading `shared-ui.js` alone in `<head>` without `defer` also works, but blocks rendering while it downloads.
 
@@ -125,7 +131,24 @@ git commit -m "Describe the change"
 git push
 ```
 
-Pages redeploys in about a minute. It always serves `main`; there is no version pinning. Browsers may cache the CSS for a few minutes after a deploy.
+Pages redeploys in about a minute and always serves `main`. Browsers may cache the CSS for a few minutes after a deploy.
+
+## Release (versions)
+
+Tag a version so sites can pin it. Bump `version` in `package.json` first.
+
+```
+npm run build
+git add -A
+git commit -m "Release v0.2.0"
+git tag -a v0.2.0 -m "shared-ui v0.2.0"
+git push origin main
+git push origin v0.2.0
+```
+
+Use `v0.x.y` while the API can still change, and `v1.0.0` once it is stable. Pinned URLs (jsDelivr) work as soon as the tag is pushed. Never move or reuse a tag; ship a new one.
+
+Released: `v0.1.0`.
 
 ## Roadmap
 
