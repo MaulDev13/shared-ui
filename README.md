@@ -10,11 +10,10 @@ Pick one source for the two URLs below (`shared-ui.min.css` and `shared-ui.js`):
 
 | Source | Base URL | Version |
 | --- | --- | --- |
-| GitHub Pages, latest | `https://mauldev13.github.io/shared-ui/dist/` | always the latest `main` |
-| GitHub Pages, pinned | `https://mauldev13.github.io/shared-ui/releases/v0.1.0/` | fixed, never changes |
-| Copy the files | your own `/vendor/shared-ui/` | whatever you copied |
+| GitHub Pages | `https://mauldev13.github.io/shared-ui/dist/` | always the latest `main` |
+| Copy the files | your own `/vendor/shared-ui/` | whatever you copied (this is how to freeze a version) |
 
-No third-party CDN is used. `raw.githubusercontent.com` does not work: it sends the wrong content type for CSS.
+There are no tags or releases; `main` is the only version. No third-party CDN is used. `raw.githubusercontent.com` does not work: it sends the wrong content type for CSS.
 
 ```html
 <head>
@@ -132,23 +131,6 @@ git push
 ```
 
 Pages redeploys in about a minute and always serves `main`. Browsers may cache the CSS for a few minutes after a deploy.
-
-## Release (versions)
-
-A release is a frozen copy in `releases/vX.Y.Z/`, served by GitHub Pages, plus a git tag. Bump `version` in `package.json` first.
-
-```
-npm run release        # builds dist/ and freezes releases/v0.2.0/ (fails if it already exists)
-git add -A
-git commit -m "Release v0.2.0"
-git tag -a v0.2.0 -m "shared-ui v0.2.0"
-git push origin main
-git push origin v0.2.0
-```
-
-Sites pin with `https://mauldev13.github.io/shared-ui/releases/v0.2.0/shared-ui.min.css`. Never edit a folder in `releases/` or reuse a tag; ship a new version. Use `v0.x.y` while the API can still change, and `v1.0.0` once it is stable.
-
-Released: `v0.1.0`.
 
 ## Roadmap
 

@@ -4,7 +4,7 @@
 // dist/shared-ui.css       readable bundle, one titled section per source file, no @imports
 // dist/shared-ui.min.css   same CSS, minified (use this in production)
 // dist/shared-ui.js        the script, with a version banner
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -48,17 +48,3 @@ writeFileSync(join(root, "dist", "shared-ui.js"), `${banner}\n${read("js/shared-
 
 console.log("Built dist/shared-ui.css, dist/shared-ui.min.css, dist/shared-ui.js");
 
-// --release: also freeze a copy in releases/v<version>/ so sites can pin it (served by GitHub Pages).
-// Refuses to overwrite an existing release: bump "version" in package.json first.
-if (process.argv.includes("--release")) {
-	const dir = join(root, "releases", `v${version}`);
-	if (existsSync(dir)) {
-		console.error(`releases/v${version} already exists. Bump "version" in package.json.`);
-		process.exit(1);
-	}
-	mkdirSync(dir, { recursive: true });
-	for (const f of ["shared-ui.css", "shared-ui.min.css", "shared-ui.js"]) {
-		copyFileSync(join(root, "dist", f), join(dir, f));
-	}
-	console.log(`Froze releases/v${version}/`);
-}
