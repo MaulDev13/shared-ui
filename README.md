@@ -6,7 +6,7 @@ Dark mode needs a 2024+ browser (the palette uses `light-dark()`: Chrome 123, Sa
 
 ## Install
 
-Pin a release. Do not use `@main` (jsDelivr caches branches) or `raw.githubusercontent.com` (wrong content type for CSS).
+Served straight from GitHub Pages, no third-party CDN. (`raw.githubusercontent.com` does not work: it sends the wrong content type for CSS.)
 
 ```html
 <head>
@@ -14,12 +14,14 @@ Pin a release. Do not use `@main` (jsDelivr caches branches) or `raw.githubuserc
 	<script>try{var t=localStorage.getItem("shared-ui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
 	<!-- 2. Styles -->
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MaulDev13/shared-ui@v0.1.0/dist/shared-ui.min.css">
+	<link rel="stylesheet" href="https://mauldev13.github.io/shared-ui/dist/shared-ui.min.css">
 
 	<!-- 3. Behavior (deferred, does not block rendering) -->
-	<script src="https://cdn.jsdelivr.net/gh/MaulDev13/shared-ui@v0.1.0/dist/shared-ui.js" defer></script>
+	<script src="https://mauldev13.github.io/shared-ui/dist/shared-ui.js" defer></script>
 </head>
 ```
+
+**No network dependency at all:** copy the three files from `dist/` into your site (for example `/vendor/shared-ui/`) and point the `<link>` and `<script>` at them. You then update by copying the files again.
 
 The inline snippet is what prevents the flash. Loading `shared-ui.js` alone in `<head>` without `defer` also works, but blocks rendering while it downloads.
 
@@ -29,6 +31,22 @@ The inline snippet is what prevents the flash. Loading `shared-ui.js` alone in `
 - Different key (for example `theme`): set `<html data-theme-key="theme">` and use the same key in the inline snippet.
 - Toggle: any element with `data-theme-toggle`. The script sets `aria-pressed` (`true` = dark) and fills a `[data-theme-icon]` child with 🌙 (light) or ☀️ (dark). Toggles re-sync after `htmx:afterSwap` and on OS changes while no choice is saved.
 - Round button style: `class="nav-btn theme-toggle"`.
+
+## Color palettes
+
+Three accent palettes, each with light and dark variants. Set one on `<html>`:
+
+| Palette | Attribute | Accent |
+| --- | --- | --- |
+| Teal (default) | none, or `data-palette="teal"` | teal |
+| Ocean | `data-palette="ocean"` | blue |
+| Rose | `data-palette="rose"` | rose / red |
+
+```html
+<html data-palette="ocean">
+```
+
+Only the accent tokens change (`--primary*`, `--border-focus`). Surfaces, text and status colors are shared. Palettes combine with light/dark mode. To add one, copy a block in `css/themes.css`, change the seven values, and rebuild. To switch at runtime, use `SharedUI.setPalette("rose")` or a `data-palette-set="rose"` button. This is not saved; set the attribute in your HTML for a fixed palette.
 
 ## Components
 
@@ -81,19 +99,30 @@ One item open at a time by default. The icon rotates in CSS when `.is-open` is s
 npm run build     # node scripts/build.mjs, no dependencies
 ```
 
-Writes `dist/shared-ui.css` (readable), `dist/shared-ui.min.css` and `dist/shared-ui.js`. No `@import`s. `dist/` is committed because jsDelivr serves tagged files from the repo. Edit `css/` and `js/`, then rebuild.
+`dist/` holds three files, and nothing else:
 
-## Release
+| File | Use |
+| --- | --- |
+| `shared-ui.min.css` | production |
+| `shared-ui.css` | same CSS, readable: one titled section per source file |
+| `shared-ui.js` | the script |
+
+No `@import`s. `dist/` is committed because GitHub Pages serves it. Edit `css/` and `js/`, then rebuild.
+
+## Publish
+
+One-time: in the repo go to Settings > Pages, set Source to `Deploy from a branch`, branch `main`, folder `/ (root)`.
+
+Then for every update:
 
 ```
 npm run build
 git add -A
-git commit -m "Release v0.1.0"
-git tag v0.1.0
-git push origin main --tags
+git commit -m "Describe the change"
+git push
 ```
 
-Then check `https://cdn.jsdelivr.net/gh/MaulDev13/shared-ui@v0.1.0/dist/shared-ui.min.css` loads. Bump `version` in `package.json` for each tag.
+Pages redeploys in about a minute. It always serves `main`; there is no version pinning. Browsers may cache the CSS for a few minutes after a deploy.
 
 ## Roadmap
 

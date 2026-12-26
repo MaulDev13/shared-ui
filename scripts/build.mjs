@@ -1,25 +1,38 @@
-// Bundles css/ into dist/shared-ui.css (+ .min.css) with no @imports, and copies the JS.
-// Usage: node scripts/build.mjs   (no dependencies)
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
+// Builds dist/ from css/ and js/. No dependencies.
+// Usage: node scripts/build.mjs   (or: npm run build)
+//
+// dist/shared-ui.css       readable bundle, one titled section per source file, no @imports
+// dist/shared-ui.min.css   same CSS, minified (use this in production)
+// dist/shared-ui.js        the script, with a version banner
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const files = [
-	"tokens", "base",
+const read = (p) => readFileSync(join(root, p), "utf8").trim();
+
+// Order matters: tokens first, then base, then themes (override tokens), then components.
+const sources = [
+	"tokens", "themes", "base",
 	"components/button", "components/card", "components/tag", "components/form",
 	"components/table", "components/alert", "components/navbar", "components/avatar",
 	"components/link", "components/accordion", "components/loading",
-].map((f) => join(root, "css", f + ".css"));
+];
 
-const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const banner = `/*! shared-ui v${pkg.version} | MIT License */\n`;
+const { version } = JSON.parse(read("package.json"));
+const banner = `/*! shared-ui v${version} | MIT License | https://github.com/MaulDev13/shared-ui */`;
 
-const css = files.map((f) => readFileSync(f, "utf8").trim()).join("\n\n") + "\n";
+// Readable bundle: banner, then each file under a titled divider.
+const rule = "=".repeat(60);
+const sections = sources.map((name) => {
+	const title = `css/${name}.css`;
+	return `/* ${rule}\n   ${title}\n   ${rule} */\n\n${read(title)}`;
+});
+const css = `${banner}\n\n${sections.join("\n\n\n")}\n`;
 
-// Conservative minifier: strips comments and collapses whitespace around { } ; , and after ':'.
-// Spaces around ">" and inside calc() are left alone.
-const min = css
+// Minified: strip comments, collapse whitespace around { } ; , and after ':'.
+// Spaces around ">" and inside calc() are kept.
+const min = sources.map((name) => read(`css/${name}.css`)).join("\n")
 	.replace(/\/\*[\s\S]*?\*\//g, "")
 	.replace(/\s+/g, " ")
 	.replace(/\s*([{};,])\s*/g, "$1")
@@ -28,7 +41,8 @@ const min = css
 	.trim();
 
 mkdirSync(join(root, "dist"), { recursive: true });
-writeFileSync(join(root, "dist", "shared-ui.css"), banner + css);
-writeFileSync(join(root, "dist", "shared-ui.min.css"), banner + min + "\n");
-copyFileSync(join(root, "js", "shared-ui.js"), join(root, "dist", "shared-ui.js"));
+writeFileSync(join(root, "dist", "shared-ui.css"), css);
+writeFileSync(join(root, "dist", "shared-ui.min.css"), `${banner}\n${min}\n`);
+writeFileSync(join(root, "dist", "shared-ui.js"), `${banner}\n${read("js/shared-ui.js")}\n`);
+
 console.log("Built dist/shared-ui.css, dist/shared-ui.min.css, dist/shared-ui.js");

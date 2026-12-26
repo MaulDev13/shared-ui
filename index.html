@@ -7,7 +7,7 @@
 	<!-- 1. Pre-paint theme: inline, before the stylesheet, so there is no flash.
 	        Key must match <html data-theme-key> (default "shared-ui-theme"). -->
 	<script>try{var t=localStorage.getItem("shared-ui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-	<!-- 2. Styles. Run "npm run build" first; for a release use the pinned jsDelivr URL (see README). -->
+	<!-- 2. Styles. Run "npm run build" first. In other projects use the GitHub Pages URL (see README). -->
 	<link rel="stylesheet" href="dist/shared-ui.css">
 	<!-- 3. Behavior: deferred, does not block rendering. -->
 	<script src="dist/shared-ui.js" defer></script>
@@ -36,6 +36,15 @@
 	</nav>
 
 	<main class="container">
+		<section class="card">
+			<h2>Color palette</h2>
+			<div class="row">
+				<button class="button button--secondary" data-palette-set="teal" aria-pressed="true">Teal (default)</button>
+				<button class="button button--secondary" data-palette-set="ocean" aria-pressed="false">Ocean</button>
+				<button class="button button--secondary" data-palette-set="rose" aria-pressed="false">Rose</button>
+			</div>
+		</section>
+
 		<section id="buttons" class="card">
 			<h2>Buttons</h2>
 			<div class="row">

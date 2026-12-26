@@ -189,5 +189,25 @@
 		if (t) t.focus();
 	});
 
-	window.SharedUI = { setTheme: setTheme, getTheme: current };
+	/* ---------------------------------------------------------
+	   Color palette: [data-palette-set="ocean"] sets <html data-palette>.
+	   "teal" (the default) removes the attribute. Not saved; for a fixed palette,
+	   write <html data-palette="..."> in your HTML.
+	   --------------------------------------------------------- */
+	function setPalette(name) {
+		if (!name || name === "teal") root.removeAttribute("data-palette");
+		else root.setAttribute("data-palette", name);
+		var btns = document.querySelectorAll("[data-palette-set]");
+		var active = root.getAttribute("data-palette") || "teal";
+		for (var i = 0; i < btns.length; i++) {
+			btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-palette-set") === active ? "true" : "false");
+		}
+	}
+
+	document.addEventListener("click", function (e) {
+		var el = e.target.closest("[data-palette-set]");
+		if (el) setPalette(el.getAttribute("data-palette-set"));
+	});
+
+	window.SharedUI = { setPalette: setPalette, setTheme: setTheme, getTheme: current };
 })();

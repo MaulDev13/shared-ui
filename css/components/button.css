@@ -21,4 +21,5 @@
 .button--danger:hover { filter: brightness(.92); color: var(--text-invert); }
 .button--sm { padding: .25rem .5rem; font-size: var(--text-xs); }
 .button--lg { padding: 1rem 1.5rem; font-size: var(--text-md); }
+.button--secondary[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 .button:disabled, .button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }

@@ -1,4 +1,9 @@
-/*! shared-ui v0.1.0 | MIT License */
+/*! shared-ui v0.1.0 | MIT License | https://github.com/MaulDev13/shared-ui */
+
+/* ============================================================
+   css/tokens.css
+   ============================================================ */
+
 /* TOKENS
    One palette, written as light-dark(light, dark).
    Needs a 2024+ browser for dark mode (Chrome 123, Safari 17.5, Firefox 120).
@@ -112,6 +117,68 @@
 	}
 }
 
+
+/* ============================================================
+   css/themes.css
+   ============================================================ */
+
+/* COLOR THEMES
+   Presets that replace the accent color. Set on <html>:
+     (none) or data-palette="teal"   default, defined in tokens.css
+     data-palette="ocean"            blue
+     data-palette="rose"             rose / red
+   Light and dark both work: each value is light-dark(light, dark).
+   Only the accent tokens change. Surfaces, text and status colors stay shared.
+
+   To add a palette, copy a block below and change the seven values. */
+
+:root[data-palette="ocean"] {
+	--primary: light-dark(#2563eb, #60a5fa);
+	--primary-hover: light-dark(#1d4ed8, #93c5fd);
+	--primary-active: light-dark(#1e40af, #bfdbfe);
+	--primary-soft: light-dark(rgba(37, 99, 235, .08), rgba(96, 165, 250, .12));
+	--primary-ring: light-dark(rgba(37, 99, 235, .25), rgba(96, 165, 250, .30));
+	--primary-highlight: light-dark(rgba(37, 99, 235, .12), rgba(96, 165, 250, .18));
+	--border-focus: light-dark(#bfdbfe, #1e40af);
+}
+
+:root[data-palette="rose"] {
+	--primary: light-dark(#e11d48, #fb7185);
+	--primary-hover: light-dark(#be123c, #fda4af);
+	--primary-active: light-dark(#9f1239, #fecdd3);
+	--primary-soft: light-dark(rgba(225, 29, 72, .08), rgba(251, 113, 133, .12));
+	--primary-ring: light-dark(rgba(225, 29, 72, .25), rgba(251, 113, 133, .30));
+	--primary-highlight: light-dark(rgba(225, 29, 72, .12), rgba(251, 113, 133, .18));
+	--border-focus: light-dark(#fecdd3, #9f1239);
+}
+
+/* Fallback for browsers without light-dark(): light values only (same as tokens.css) */
+@supports not (color: light-dark(#000, #000)) {
+	:root[data-palette="ocean"] {
+		--primary: #2563eb;
+		--primary-hover: #1d4ed8;
+		--primary-active: #1e40af;
+		--primary-soft: rgba(37, 99, 235, .08);
+		--primary-ring: rgba(37, 99, 235, .25);
+		--primary-highlight: rgba(37, 99, 235, .12);
+		--border-focus: #bfdbfe;
+	}
+	:root[data-palette="rose"] {
+		--primary: #e11d48;
+		--primary-hover: #be123c;
+		--primary-active: #9f1239;
+		--primary-soft: rgba(225, 29, 72, .08);
+		--primary-ring: rgba(225, 29, 72, .25);
+		--primary-highlight: rgba(225, 29, 72, .12);
+		--border-focus: #fecdd3;
+	}
+}
+
+
+/* ============================================================
+   css/base.css
+   ============================================================ */
+
 /* BASE + TYPOGRAPHY + LAYOUT + UTILITIES */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -158,6 +225,11 @@ p { margin-bottom: var(--space-md); }
 	* { transition: none !important; animation: none !important; }
 }
 
+
+/* ============================================================
+   css/components/button.css
+   ============================================================ */
+
 /* BUTTON
    No base border (matches mauldev13.github.io). Only .button--secondary has a 1px border. */
 .button {
@@ -181,7 +253,13 @@ p { margin-bottom: var(--space-md); }
 .button--danger:hover { filter: brightness(.92); color: var(--text-invert); }
 .button--sm { padding: .25rem .5rem; font-size: var(--text-xs); }
 .button--lg { padding: 1rem 1.5rem; font-size: var(--text-md); }
+.button--secondary[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 .button:disabled, .button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; pointer-events: none; }
+
+
+/* ============================================================
+   css/components/card.css
+   ============================================================ */
 
 /* CARD
    A standalone .card gets a bottom margin. Cards inside .card-group do not (the group's gap spaces them). */
@@ -198,6 +276,11 @@ p { margin-bottom: var(--space-md); }
 .card--flat { border: none; box-shadow: none; }
 .card--interactive:hover { border-color: var(--primary-soft); box-shadow: var(--shadow-sm); }
 .card.is-active { border-color: var(--primary); box-shadow: var(--shadow-md); }
+
+
+/* ============================================================
+   css/components/tag.css
+   ============================================================ */
 
 /* TAG
    Default is neutral with a border. Teal: .tag--primary (alias .is-highlight). */
@@ -235,6 +318,11 @@ p { margin-bottom: var(--space-md); }
 }
 .tag-row a:hover::after, .tag-row a:focus-visible::after { transform: scaleX(1); }
 
+
+/* ============================================================
+   css/components/form.css
+   ============================================================ */
+
 /* FORM */
 .field { display: flex; flex-direction: column; gap: var(--space-xs); margin-bottom: var(--space-md); }
 .field label { font-size: var(--text-sm); font-weight: var(--font-medium); color: var(--text-title); }
@@ -251,6 +339,11 @@ p { margin-bottom: var(--space-md); }
 .field--error .input, .field--error .select, .field--error .textarea { border-color: var(--danger); }
 .field-error { font-size: var(--text-xs); color: var(--danger); }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
+
+
+/* ============================================================
+   css/components/table.css
+   ============================================================ */
 
 /* TABLE
    Self-contained: put class "table" on the <table>. There is no wrapper element.
@@ -355,6 +448,11 @@ tr.htmx-added { animation: sui-table-fade var(--transition-normal); }
 	.table th, .table td { padding: var(--space-sm) var(--space-md); }
 }
 
+
+/* ============================================================
+   css/components/alert.css
+   ============================================================ */
+
 /* ALERT */
 .alert {
 	padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm);
@@ -364,6 +462,11 @@ tr.htmx-added { animation: sui-table-fade var(--transition-normal); }
 .alert--success { border-left-color: var(--success); }
 .alert--warning { border-left-color: var(--warning); }
 .alert--danger { border-left-color: var(--danger); }
+
+
+/* ============================================================
+   css/components/navbar.css
+   ============================================================ */
 
 /* NAVBAR
    Markup: <nav class="navbar card"><div class="nav-group"> .nav-btn ... </div></nav> */
@@ -422,6 +525,11 @@ tr.htmx-added { animation: sui-table-fade var(--transition-normal); }
 .theme-toggle:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
 .theme-toggle-icon { font-size: var(--text-md); }
 
+
+/* ============================================================
+   css/components/avatar.css
+   ============================================================ */
+
 /* AVATAR */
 .avatar {
 	display: inline-block; object-fit: cover; border-radius: var(--radius-full);
@@ -440,6 +548,11 @@ tr.htmx-added { animation: sui-table-fade var(--transition-normal); }
 .avatar-group .avatar { margin-left: -8px; border: 2px solid var(--surface); }
 .avatar-group .avatar:first-child { margin-left: 0; }
 
+
+/* ============================================================
+   css/components/link.css
+   ============================================================ */
+
 /* LINK (underline-reveal) */
 .link {
 	display: inline-flex; align-items: center; gap: var(--space-xs); position: relative;
@@ -456,6 +569,11 @@ tr.htmx-added { animation: sui-table-fade var(--transition-normal); }
 .link:hover::after { transform: scaleX(1); }
 .link:active { color: var(--primary-active); transform: translateY(0); }
 .link:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; border-radius: var(--radius-sm); }
+
+
+/* ============================================================
+   css/components/accordion.css
+   ============================================================ */
 
 /* ACCORDION
    <div class="accordion" data-accordion>            (add data-accordion-multiple to allow several open)
@@ -488,6 +606,11 @@ tr.htmx-added { animation: sui-table-fade var(--transition-normal); }
 .accordion__item.is-open { border-color: var(--primary); }
 .accordion__item.is-open .accordion__icon { transform: rotate(180deg); color: var(--primary); }
 .accordion__panel { margin-top: var(--space-lg); }
+
+
+/* ============================================================
+   css/components/loading.css
+   ============================================================ */
 
 /* LOADING (HTMX friendly) */
 .spinner {

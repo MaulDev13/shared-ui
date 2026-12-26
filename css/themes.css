@@ -1,0 +1,51 @@
+/* COLOR THEMES
+   Presets that replace the accent color. Set on <html>:
+     (none) or data-palette="teal"   default, defined in tokens.css
+     data-palette="ocean"            blue
+     data-palette="rose"             rose / red
+   Light and dark both work: each value is light-dark(light, dark).
+   Only the accent tokens change. Surfaces, text and status colors stay shared.
+
+   To add a palette, copy a block below and change the seven values. */
+
+:root[data-palette="ocean"] {
+	--primary: light-dark(#2563eb, #60a5fa);
+	--primary-hover: light-dark(#1d4ed8, #93c5fd);
+	--primary-active: light-dark(#1e40af, #bfdbfe);
+	--primary-soft: light-dark(rgba(37, 99, 235, .08), rgba(96, 165, 250, .12));
+	--primary-ring: light-dark(rgba(37, 99, 235, .25), rgba(96, 165, 250, .30));
+	--primary-highlight: light-dark(rgba(37, 99, 235, .12), rgba(96, 165, 250, .18));
+	--border-focus: light-dark(#bfdbfe, #1e40af);
+}
+
+:root[data-palette="rose"] {
+	--primary: light-dark(#e11d48, #fb7185);
+	--primary-hover: light-dark(#be123c, #fda4af);
+	--primary-active: light-dark(#9f1239, #fecdd3);
+	--primary-soft: light-dark(rgba(225, 29, 72, .08), rgba(251, 113, 133, .12));
+	--primary-ring: light-dark(rgba(225, 29, 72, .25), rgba(251, 113, 133, .30));
+	--primary-highlight: light-dark(rgba(225, 29, 72, .12), rgba(251, 113, 133, .18));
+	--border-focus: light-dark(#fecdd3, #9f1239);
+}
+
+/* Fallback for browsers without light-dark(): light values only (same as tokens.css) */
+@supports not (color: light-dark(#000, #000)) {
+	:root[data-palette="ocean"] {
+		--primary: #2563eb;
+		--primary-hover: #1d4ed8;
+		--primary-active: #1e40af;
+		--primary-soft: rgba(37, 99, 235, .08);
+		--primary-ring: rgba(37, 99, 235, .25);
+		--primary-highlight: rgba(37, 99, 235, .12);
+		--border-focus: #bfdbfe;
+	}
+	:root[data-palette="rose"] {
+		--primary: #e11d48;
+		--primary-hover: #be123c;
+		--primary-active: #9f1239;
+		--primary-soft: rgba(225, 29, 72, .08);
+		--primary-ring: rgba(225, 29, 72, .25);
+		--primary-highlight: rgba(225, 29, 72, .12);
+		--border-focus: #fecdd3;
+	}
+}
