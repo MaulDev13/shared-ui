@@ -1,127 +1,162 @@
 # shared-ui
 
-Small, dependency-free UI kit in plain HTML, CSS and JS, built to work with HTMX. It started from the tokens and class names of [mauldev13.github.io](https://github.com/MaulDev13/mauldev13.github.io). Once that site imports this kit, **this repo is the source of truth** for tokens and components.
+A small UI kit in plain HTML, CSS and JavaScript, made to work with HTMX. No framework, no dependencies, no CDN. You add classes to your HTML; a small script handles the few things CSS can't do (theme toggle, accordion, table sort).
 
-Dark mode needs a 2024+ browser (the palette uses `light-dark()`: Chrome 123, Safari 17.5, Firefox 120). Older browsers get the light palette through an `@supports` fallback in `tokens.css`; keep its values equal to the light side of each token.
+Class names and colors follow [mauldev13.github.io](https://github.com/MaulDev13/mauldev13.github.io). This repo is the source of truth for them.
 
-## Install
+## Quick start
 
-Pick one source for the two URLs below (`shared-ui.min.css` and `shared-ui.js`):
-
-| Source | Base URL | Version |
-| --- | --- | --- |
-| GitHub Pages | `https://mauldev13.github.io/shared-ui/dist/` | always the latest `main` |
-| Copy the files | your own `/vendor/shared-ui/` | whatever you copied (this is how to freeze a version) |
-
-There are no tags or releases; `main` is the only version. No third-party CDN is used. `raw.githubusercontent.com` does not work: it sends the wrong content type for CSS.
+Put this in your `<head>`, in this order:
 
 ```html
-<head>
-	<!-- 1. Pre-paint theme: inline, BEFORE the stylesheet, so there is no flash of the wrong theme -->
-	<script>try{var t=localStorage.getItem("shared-ui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<!-- 1. Applies the saved theme before first paint (no flash) -->
+<script>try{var t=localStorage.getItem("shared-ui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 
-	<!-- 2. Styles -->
-	<link rel="stylesheet" href="https://mauldev13.github.io/shared-ui/dist/shared-ui.min.css">
+<!-- 2. Styles -->
+<link rel="stylesheet" href="https://mauldev13.github.io/shared-ui/dist/shared-ui.min.css">
 
-	<!-- 3. Behavior (deferred, does not block rendering) -->
-	<script src="https://mauldev13.github.io/shared-ui/dist/shared-ui.js" defer></script>
-</head>
+<!-- 3. Behavior -->
+<script src="https://mauldev13.github.io/shared-ui/dist/shared-ui.js" defer></script>
 ```
 
-The inline snippet is what prevents the flash. Loading `shared-ui.js` alone in `<head>` without `defer` also works, but blocks rendering while it downloads.
+Then use the classes:
 
-## Theme
+```html
+<button class="button button--primary">Save</button>
+<div class="card"><h3>Title</h3><p>Content</p></div>
+<span class="tag tag--primary">New</span>
+```
 
-- Follows the OS, or is forced by `<html data-theme="light|dark">`. The choice is saved in `localStorage` under `shared-ui-theme`.
-- Different key (for example `theme`): set `<html data-theme-key="theme">` and use the same key in the inline snippet.
-- Toggle: any element with `data-theme-toggle`. The script sets `aria-pressed` (`true` = dark) and fills a `[data-theme-icon]` child with 🌙 (light) or ☀️ (dark). Toggles re-sync after `htmx:afterSwap` and on OS changes while no choice is saved.
-- Round button style: `class="nav-btn theme-toggle"`.
+To freeze a version, copy the three files from `dist/` into your own project (for example `/vendor/shared-ui/`) and link to those instead. The URLs above always serve the latest `main`.
+
+## What's in the repo
+
+| Path | What it is |
+| --- | --- |
+| `css/tokens.css` | Design values: colors, spacing, fonts, radius, shadows. Light and dark in one place. |
+| `css/themes.css` | Color palettes (`ocean`, `rose`) that replace the accent color. |
+| `css/base.css` | Reset, headings, layout helpers (`.container`, `.row`, `.grid`), `.hidden`, `.prose`. |
+| `css/components/*.css` | One file per component: button, card, tag, form, table, alert, navbar, avatar, link, accordion, quote, footer, loading. |
+| `js/shared-ui.js` | The only script: theme toggle, palette switch, accordion, nav dropdown, table sort and select. |
+| `scripts/build.mjs` | Build script. Joins everything in `css/` and `js/` into `dist/`. |
+| `dist/` | The built files that sites load. Generated, do not edit by hand. |
+| `index.html` | Demo page showing every component. |
+| `fragments/table.html` | A piece of HTML the demo loads with HTMX. Only used by the demo. |
+| `package.json` | Name, version and the `npm run build` command. |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
+| `LICENSE` | MIT. |
+
+`dist/` contains:
+
+| File | Use |
+| --- | --- |
+| `shared-ui.min.css` | Production. |
+| `shared-ui.css` | Same CSS, readable, with a titled section per source file. |
+| `shared-ui.js` | The script. |
+
+## Theme (light and dark)
+
+It follows the OS by default. Force one with `<html data-theme="light">` or `"dark"`.
+
+Add a toggle button anywhere:
+
+```html
+<button class="nav-btn theme-toggle" data-theme-toggle aria-label="Toggle theme">
+	<span data-theme-icon></span>
+</button>
+```
+
+The choice is saved in `localStorage` as `shared-ui-theme`. To use another key, set `<html data-theme-key="theme">` and use the same key in the snippet from Quick start.
 
 ## Color palettes
 
-Three accent palettes, each with light and dark variants. Set one on `<html>`:
+Set one on the `<html>` tag:
 
-| Palette | Attribute | Accent |
+| Palette | How | Accent |
 | --- | --- | --- |
-| Teal (default) | none, or `data-palette="teal"` | teal |
-| Ocean | `data-palette="ocean"` | blue |
-| Rose | `data-palette="rose"` | rose / red |
+| Teal (default) | nothing, or `data-palette="teal"` | teal |
+| Ocean | `<html data-palette="ocean">` | blue |
+| Rose | `<html data-palette="rose">` | rose |
 
-```html
-<html data-palette="ocean">
-```
-
-Only the accent tokens change (`--primary*`, `--border-focus`). Surfaces, text and status colors are shared. Palettes combine with light/dark mode. To add one, copy a block in `css/themes.css`, change the seven values, and rebuild. To switch at runtime, use `SharedUI.setPalette("rose")` or a `data-palette-set="rose"` button. This is not saved; set the attribute in your HTML for a fixed palette.
+Only the accent color changes. Palettes work in both light and dark. To switch at runtime, use a `data-palette-set="rose"` button or `SharedUI.setPalette("rose")`. To add a palette, copy a block in `css/themes.css` and change its colors.
 
 ## Components
 
-| Area | Classes |
+| Component | Classes |
 | --- | --- |
 | Layout | `.container`, `.content-center`, `.page-stack`, `.row`, `.grid`, `.hidden`, `.prose` |
-| Button | `.button` + `--primary` `--secondary` `--ghost` `--danger`, `--sm` `--lg` |
-| Card | `.card` + `--sm` `--soft` `--flat` `--interactive`, `.is-active`, `.card-group`, `.card--clip` (hide overflow; `min-width: 0` is already the default) |
-| Tag | `.tag` (neutral), `--primary` / `.is-highlight`, `--success` `--warning` `--danger`, `.tag-row`, `.tag-group`, `.tag-label` |
+| Button | `.button` + `--primary` `--secondary` `--ghost` `--danger`, size `--sm` `--lg` |
+| Card | `.card` + `--sm` `--soft` `--flat` `--interactive` `--clip`, `.card-group` |
+| Tag | `.tag` + `--primary` `--success` `--warning` `--danger`, `.tag-row`, `.tag-group`, `.tag-label` |
 | Avatar | `.avatar` + `--sm` `--md` `--lg` `--xl`, `.avatar-group` |
-| Navbar | `.navbar.card` > `.nav-group` > `.nav-btn` (`.is-active`), `.nav-dropdown` (`-toggle`, `-menu`, `-item`, `-sep`, `.nav-caret`); opens on click/tap, Esc and outside click close it, hover/focus also open it on devices that hover |
-| Link | `.link` (underline reveal) |
+| Navbar | `.navbar.card` > `.nav-group` > `.nav-btn`; dropdown: `.nav-dropdown`, `-toggle`, `-menu`, `-item`, `-sep` |
+| Link | `.link` (underline on hover) |
 | Form | `.field`, `.input`, `.select`, `.textarea`, `.field--error`, `.field-error` |
-| Table | `.table` + `.is-striped` `.is-compact`; `th.sortable`; `tr.is-clickable` `tr.selected`; cells `.is-success` `.is-warning` `.is-danger`; optional `.table-wrapper` around the table |
-| Accordion | `.accordion`, `.accordion__item`, `__trigger`, `__icon`, `__panel`; `.is-open`; add `.accordion__body` inside the panel for a CSS-only open/close animation |
-| Quote | `.quote` or any `<blockquote>` inside `.prose`; `<cite>` for the author |
-| Footer | `.footer` |
+| Table | `.table` + `.is-striped` `.is-compact`, `th.sortable`, `tr.is-clickable`, `.table-wrapper` |
+| Accordion | `.accordion`, `.accordion__item`, `__trigger`, `__panel`, `__body` |
 | Alert | `.alert` + `--success` `--warning` `--danger` |
-| Loading | `.spinner`, `.htmx-indicator`, `.is-busy`; table `htmx-request` / `htmx-swapping` / `htmx-added` states |
+| Quote | `.quote`, or any `<blockquote>` inside `.prose` |
+| Footer | `.footer` |
+| Loading | `.spinner`, `.htmx-indicator`, `.is-busy` |
 
-### Decisions on name collisions
-
-- **`.tag`**: neutral with a border by default. Teal is opt-in via `.tag--primary` or `.is-highlight`.
-- **`.table-wrapper`**: optional. `<div class="table-wrapper"><table class="table">` puts the border, radius and shadow on the wrapper and scrolls sideways when the table is wide; the table drops its own frame. Existing `<div class="table-wrapper">` markup needs no change. Without a wrapper, the table scrolls itself under 768px.
-- **`.table`**: self-contained. Put the class on `<table>`; there is no `.table-wrap`. Below 768px the table itself scrolls horizontally. Plain `<button>` inside cells is restyled as a quiet icon button; `.button` inside cells keeps its own style.
-- **`.navbar`**: the card style with `.nav-group` / `.nav-btn` / `.nav-dropdown`. The earlier `.navbar-inner` / `.navbar-links` variant was removed.
-- **`.card`**: a standalone card has `margin-bottom: var(--space-md)`. Cards inside `.card-group` do not (the group's gap spaces them).
-- **Links**: plain `<a>` is not recolored. Use `.link` or wrap prose in `.prose`.
-- **`.button`**: no base border, so it is the same size as on mauldev13.github.io. Only `.button--secondary` adds a 1px border (making it 2px larger than the others, as on that site).
+See `index.html` for working examples of each.
 
 ### Accordion
 
 ```html
-<div class="accordion" data-accordion>  <!-- + data-accordion-multiple / data-accordion-scroll -->
+<div class="accordion" data-accordion>
 	<div class="accordion__item card">
-		<button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="p1" data-accordion-trigger>
+		<button class="accordion__trigger" type="button" aria-expanded="false"
+			aria-controls="p1" data-accordion-trigger>
 			Title <span class="accordion__icon" aria-hidden="true"></span>
 		</button>
-		<div id="p1" class="accordion__panel hidden">Content</div>
+		<div id="p1" class="accordion__panel">
+			<div class="accordion__body">Content</div>
+		</div>
 	</div>
 </div>
 ```
 
-One item open at a time by default. The icon rotates in CSS when `.is-open` is set; no text swapping.
+One item is open at a time. Add `data-accordion-multiple` to the container to allow several. Without the `.accordion__body` wrapper (and with `class="hidden"` on the panel) it still works, just without the open/close animation.
 
-### Table behavior
+### Table
 
-`th.sortable` sorts the column (numbers numerically, text with `localeCompare`) and sets `asc`/`desc` plus `aria-sort`. Add `data-table-select` to the `<table>` to make row clicks toggle `.selected`. Both use event delegation, so HTMX-swapped tables work. A swapped table is not re-sorted automatically.
+```html
+<table class="table is-striped" data-table-select>
+	<thead><tr><th class="sortable">Name</th><th class="sortable">Role</th></tr></thead>
+	<tbody><tr><td>Alice</td><td>Backend</td></tr></tbody>
+</table>
+```
 
-## Build
+Click a `th.sortable` to sort (numbers as numbers, text alphabetically). `data-table-select` makes a row click select it. Wrap the table in `<div class="table-wrapper">` for a border and sideways scrolling on wide tables.
+
+### Good to know
+
+- Plain `<a>` is not recolored. Use `.link`, or put text inside `.prose`.
+- A standalone `.card` has a bottom margin; cards inside `.card-group` do not.
+- Everything works on content swapped in by HTMX, with no re-initialization.
+
+## Develop
+
+Edit files in `css/` and `js/`, then rebuild:
 
 ```
-npm run build     # node scripts/build.mjs, no dependencies
+npm run build
 ```
 
-`dist/` holds three files, and nothing else:
+Preview the demo with any static server (it fetches a file, so `file://` will not work):
 
-| File | Use |
-| --- | --- |
-| `shared-ui.min.css` | production |
-| `shared-ui.css` | same CSS, readable: one titled section per source file |
-| `shared-ui.js` | the script |
+```
+npx serve
+```
 
-No `@import`s. `dist/` is committed because GitHub Pages serves it. Edit `css/` and `js/`, then rebuild.
+To add a component: create `css/components/name.css` using only `var(--...)` tokens, add it to the `sources` list in `scripts/build.mjs`, add an example to `index.html`, and rebuild.
 
 ## Publish
 
-One-time: in the repo go to Settings > Pages, set Source to `Deploy from a branch`, branch `main`, folder `/ (root)`.
+One-time: in the GitHub repo, go to Settings > Pages, choose "Deploy from a branch", branch `main`, folder `/ (root)`.
 
-Then for every update:
+For every update:
 
 ```
 npm run build
@@ -130,7 +165,11 @@ git commit -m "Describe the change"
 git push
 ```
 
-Pages redeploys in about a minute and always serves `main`. Browsers may cache the CSS for a few minutes after a deploy.
+Pages updates in about a minute. There are no tags or releases; `main` is the only version.
+
+## Browser support
+
+Dark mode and palettes need a 2024+ browser (Chrome 123, Safari 17.5, Firefox 120). Older browsers get the light theme. The animated accordion needs `:has()` (Chrome 105, Safari 15.4, Firefox 121). On older browsers its panels stay open; use the plain version (`class="hidden"` on the panel, no `.accordion__body`) if you need to support them.
 
 ## Roadmap
 
