@@ -5,7 +5,8 @@
 	"license": "MIT",
 	"type": "module",
 	"scripts": {
-		"build": "node scripts/build.mjs"
+		"build": "node scripts/build.mjs",
+		"vendor": "node scripts/install.mjs"
 	},
 	"repository": "github:MaulDev13/shared-ui"
 }

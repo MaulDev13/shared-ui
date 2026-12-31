@@ -4,9 +4,43 @@ A small UI kit in plain HTML, CSS and JavaScript, made to work with HTMX. No fra
 
 Class names and colors follow [mauldev13.github.io](https://github.com/MaulDev13/mauldev13.github.io). This repo is the source of truth for them.
 
-## Quick start
+## Install in a project (one command)
 
-Put this in your `<head>`, in this order:
+The installer copies the kit into your project, saves the `<head>` snippet, and adds a short rules block to the project's `AGENTS.md` so every site (and its AI agent) stays on the same palette.
+
+**From a clone of this repo** (after `npm run build`):
+
+```
+node scripts/install.mjs ../my-site
+node scripts/install.mjs ../my-site --palette ocean
+```
+
+**Without a clone** (downloads the installer, then the kit, from GitHub):
+
+```
+# PowerShell
+iwr https://raw.githubusercontent.com/MaulDev13/shared-ui/main/scripts/install.mjs -OutFile $env:TEMP\shared-ui-install.mjs; node $env:TEMP\shared-ui-install.mjs .
+
+# bash
+curl -fsSL https://raw.githubusercontent.com/MaulDev13/shared-ui/main/scripts/install.mjs -o /tmp/shared-ui-install.mjs && node /tmp/shared-ui-install.mjs .
+```
+
+Run it from the project folder (the `.` at the end). It needs Node 18 or newer and no `npm install`.
+
+| Option | Meaning |
+| --- | --- |
+| `--palette ocean` | `teal` (default), `ocean` or `rose`. Written into the snippet and `AGENTS.md`. |
+| `--dir assets/ui` | Folder inside the project (default `vendor/shared-ui`). |
+| `--no-agents` | Do not touch the project's `AGENTS.md`. |
+| `--remote` | Download from GitHub even when run from a clone. |
+
+It writes `shared-ui.min.css`, `shared-ui.js`, `head.html` and a "do not edit" `README.txt` into the folder. It then prints the snippet to paste into your `<head>`. Your existing `AGENTS.md` text is kept: the installer only adds or replaces its own block, marked by `<!-- shared-ui:start -->` and `<!-- shared-ui:end -->`.
+
+**To update a site**, run the same command again. It overwrites the vendored files and the marked block, and nothing else.
+
+## Quick start (manual)
+
+Prefer to do it by hand? Put this in your `<head>`, in this order:
 
 ```html
 <!-- 1. Applies the saved theme before first paint (no flash) -->
@@ -40,6 +74,8 @@ To freeze a version, copy the three files from `dist/` into your own project (fo
 | `css/print.css` | Print rules: white page, hides navigation, keeps cards whole, opens accordions. Loaded last. |
 | `js/shared-ui.js` | The only script: theme toggle, palette switch, accordion, nav dropdown, table sort and select, modal, tabs, toast. |
 | `scripts/build.mjs` | Build script. Joins everything in `css/` and `js/` into `dist/`. |
+| `scripts/install.mjs` | Installer. Copies the kit into another project, writes its `<head>` snippet and the `AGENTS.md` block. |
+| `templates/site-agents.md` | The rules block the installer adds to a site's `AGENTS.md`. Edit it here to change the rules for every site. |
 | `dist/` | The built files that sites load. Generated, do not edit by hand. |
 | `AGENTS.md` | Rules for AI agents and contributors in this repo, plus a ready-to-paste block that keeps sites using the vendored kit on the same palette. |
 | `index.html` | Demo page showing every component. |

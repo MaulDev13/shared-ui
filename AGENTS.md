@@ -16,6 +16,8 @@ css/components/*.css    one file per component
 js/shared-ui.js         the only script (theme, palette, accordion, dropdown, table, modal, tabs, toast)
 css/print.css           print rules, listed LAST in the build so they win over components
 scripts/build.mjs       joins css/ and js/ into dist/
+scripts/install.mjs     installs the kit into another project (files, head snippet, AGENTS.md block)
+templates/              text the installer writes into sites (site-agents.md)
 dist/                   BUILT output, committed because GitHub Pages serves it
 index.html              demo of every component
 fragments/              HTML snippets the demo loads with HTMX
@@ -47,12 +49,22 @@ There is no test suite or linter. Verify by building, then opening the demo in l
 
 ## Using shared-ui in another site (vendor)
 
-Goal: every site that vendors shared-ui looks like the same family. The rule is simple: **the site never defines its own colors; it picks a palette and uses the tokens.** If you are an agent working in a site repo, copy the block at the end of this section into that repo's `AGENTS.md`.
+Goal: every site that vendors shared-ui looks like the same family. The rule is simple: **the site never defines its own colors; it picks a palette and uses the tokens.** The installer does the setup and puts the site rules into that site's `AGENTS.md` for you.
 
 ### Set up (once per site)
 
-1. Copy `dist/shared-ui.min.css` and `dist/shared-ui.js` from this repo into the site, for example `vendor/shared-ui/`. Do not edit them there. To update, copy the new files over the old ones.
-2. In every page's `<head>`, in this order:
+**Use the installer.** From a clone of this repo (run `npm run build` first), or with the download one-liner in `README.md` (no clone needed):
+
+```
+node scripts/install.mjs ../my-site --palette ocean
+```
+
+It copies `shared-ui.min.css` and `shared-ui.js` to `vendor/shared-ui/`, writes `vendor/shared-ui/head.html` (the snippet below), and adds or updates a block in the site's `AGENTS.md` between `<!-- shared-ui:start -->` and `<!-- shared-ui:end -->`. Re-run the same command to update a site. Do not hand-edit that block or the vendored folder; both are overwritten.
+
+The remaining steps are what the installer sets up, or what to do by hand:
+
+1. Copy `dist/shared-ui.min.css` and `dist/shared-ui.js` into the site, for example `vendor/shared-ui/`. Do not edit them there.
+2. In every page's `<head>`, in this order (the installer's `head.html` has this):
 
 ```html
 <script>try{var t=localStorage.getItem("shared-ui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -86,20 +98,13 @@ Sites that should match each other use the same value. Do not build a palette pi
 - `grep` the site's own CSS for `#[0-9a-fA-F]{3,8}`, `rgb(`, `hsl(`: there should be no color literals.
 - Open the page with `data-theme="dark"` and with each palette; text must stay readable and nothing may stay light-only.
 
-### Paste into the site's AGENTS.md
+### The rules block that sites receive
 
-```
-## UI: shared-ui
-This site uses shared-ui (vendored in vendor/shared-ui/, source: github.com/MaulDev13/shared-ui).
-- Never edit vendor/shared-ui/. Update it by copying dist/shared-ui.min.css and dist/shared-ui.js.
-- Palette is set once on <html data-palette="..."> (none = teal, "ocean", "rose"). Keep it the same as the sibling sites.
-- Colors, spacing, radius, fonts and shadows come only from shared-ui tokens (var(--primary), var(--surface), var(--space-md), ...).
-  No hex/rgb/hsl colors and no redefined tokens in site CSS. Text on the accent color uses var(--on-primary).
-- Use shared-ui classes (.button, .card, .tag, .table, .modal, .tabs, .toast, ...) before writing CSS.
-  Site-only CSS goes in css/site.css, loaded after the kit, built from tokens.
-- Need a new component or palette? Add it to shared-ui, rebuild, re-copy dist/. Do not fork it in this site.
-- Class reference and examples: github.com/MaulDev13/shared-ui (README.md and index.html).
-```
+It lives in `templates/site-agents.md` (placeholders `{{PALETTE}}` and `{{DIR}}` are filled in by the installer). **To change the rules for every site, edit that file**, then re-run the installer in each site. Keep it short and in sync with the "Rules for site code" list above. Do not duplicate it here.
+
+### Changing the installer
+
+`scripts/install.mjs` must stay dependency-free (Node 18+, built-ins only). It fetches all files before writing anything, never writes outside the target project (`--dir` must be relative and cannot contain `..`), and only replaces its own marked block in `AGENTS.md`. After changing it, test on a throwaway folder: a fresh project, a project with an existing `AGENTS.md`, and a second run (the block must be replaced, not duplicated).
 
 ## Adding a component
 
