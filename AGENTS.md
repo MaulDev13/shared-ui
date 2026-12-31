@@ -45,6 +45,62 @@ There is no test suite or linter. Verify by building, then opening the demo in l
 11. **Print:** a new component that is interactive-only (menus, toasts, overlays) should be hidden in `css/print.css`; one that hides content (collapsed panels) should open it there.
 12. **No tags, releases, or CDN URLs.** `main` is the only version. Do not add `raw.githubusercontent.com` links (wrong content type for CSS).
 
+## Using shared-ui in another site (vendor)
+
+Goal: every site that vendors shared-ui looks like the same family. The rule is simple: **the site never defines its own colors; it picks a palette and uses the tokens.** If you are an agent working in a site repo, copy the block at the end of this section into that repo's `AGENTS.md`.
+
+### Set up (once per site)
+
+1. Copy `dist/shared-ui.min.css` and `dist/shared-ui.js` from this repo into the site, for example `vendor/shared-ui/`. Do not edit them there. To update, copy the new files over the old ones.
+2. In every page's `<head>`, in this order:
+
+```html
+<script>try{var t=localStorage.getItem("shared-ui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="/vendor/shared-ui/shared-ui.min.css">
+<link rel="stylesheet" href="/css/site.css">   <!-- site-only styles, AFTER the kit -->
+<script src="/vendor/shared-ui/shared-ui.js" defer></script>
+```
+
+3. Choose the palette on the root tag. This is the only place a palette is chosen:
+
+```html
+<html lang="en">                      <!-- teal, the default -->
+<html lang="en" data-palette="ocean"> <!-- blue -->
+<html lang="en" data-palette="rose">  <!-- rose -->
+```
+
+Sites that should match each other use the same value. Do not build a palette picker per site unless asked; `SharedUI.setPalette()` exists if one is wanted.
+
+### Rules for site code
+
+- **Colors only from tokens.** Write `color: var(--text-body)`, `background: var(--surface)`, `border: 1px solid var(--border)`, `var(--primary)` for the accent. Never hex, `rgb()` or named colors, and never redefine a token (`--primary: ...`) in the site. Redefining a token breaks dark mode, the palettes and the match with other sites.
+- **Text on the accent color** uses `var(--on-primary)`, not white.
+- **Use kit classes first** (`.button`, `.card`, `.tag`, `.table`, `.modal`, ...). Add site CSS only for things the kit lacks, in `site.css`, built from tokens (`--space-*`, `--radius-*`, `--shadow-*`, `--text-*`).
+- **Spacing, radius, fonts** also come from tokens, so sites share density and shape, not only color.
+- **Dark mode** needs no extra CSS if the two rules above are followed. Do not add `@media (prefers-color-scheme)` rules for colors.
+- **Theme key:** the light/dark choice is saved per origin. Sites on the same origin (for example all under `mauldev13.github.io`) share it if they use the same key. To share with an existing site that uses `theme`, put `data-theme-key="theme"` on `<html>` and use `"theme"` in the pre-paint snippet.
+- **Missing something?** (a component, a color, a palette) Do not patch it in the site. Add it here in shared-ui (`css/themes.css` for a palette), rebuild, then re-copy `dist/` into the sites. A one-off local style is fine only if it is truly site-specific, and it still uses tokens.
+
+### Check before finishing a site change
+
+- `grep` the site's own CSS for `#[0-9a-fA-F]{3,8}`, `rgb(`, `hsl(`: there should be no color literals.
+- Open the page with `data-theme="dark"` and with each palette; text must stay readable and nothing may stay light-only.
+
+### Paste into the site's AGENTS.md
+
+```
+## UI: shared-ui
+This site uses shared-ui (vendored in vendor/shared-ui/, source: github.com/MaulDev13/shared-ui).
+- Never edit vendor/shared-ui/. Update it by copying dist/shared-ui.min.css and dist/shared-ui.js.
+- Palette is set once on <html data-palette="..."> (none = teal, "ocean", "rose"). Keep it the same as the sibling sites.
+- Colors, spacing, radius, fonts and shadows come only from shared-ui tokens (var(--primary), var(--surface), var(--space-md), ...).
+  No hex/rgb/hsl colors and no redefined tokens in site CSS. Text on the accent color uses var(--on-primary).
+- Use shared-ui classes (.button, .card, .tag, .table, .modal, .tabs, .toast, ...) before writing CSS.
+  Site-only CSS goes in css/site.css, loaded after the kit, built from tokens.
+- Need a new component or palette? Add it to shared-ui, rebuild, re-copy dist/. Do not fork it in this site.
+- Class reference and examples: github.com/MaulDev13/shared-ui (README.md and index.html).
+```
+
 ## Adding a component
 
 1. Create `css/components/name.css`, with a comment at the top showing the markup and modifiers.

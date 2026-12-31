@@ -41,7 +41,7 @@ To freeze a version, copy the three files from `dist/` into your own project (fo
 | `js/shared-ui.js` | The only script: theme toggle, palette switch, accordion, nav dropdown, table sort and select, modal, tabs, toast. |
 | `scripts/build.mjs` | Build script. Joins everything in `css/` and `js/` into `dist/`. |
 | `dist/` | The built files that sites load. Generated, do not edit by hand. |
-| `AGENTS.md` | Rules and structure for AI agents and contributors working in this repo. |
+| `AGENTS.md` | Rules for AI agents and contributors in this repo, plus a ready-to-paste block that keeps sites using the vendored kit on the same palette. |
 | `index.html` | Demo page showing every component. |
 | `fragments/table.html` | A piece of HTML the demo loads with HTMX. Only used by the demo. |
 | `package.json` | Name, version and the `npm run build` command. |
