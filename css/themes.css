@@ -16,6 +16,7 @@
 	--primary-ring: light-dark(rgba(37, 99, 235, .25), rgba(96, 165, 250, .30));
 	--primary-highlight: light-dark(rgba(37, 99, 235, .12), rgba(96, 165, 250, .18));
 	--border-focus: light-dark(#bfdbfe, #1e40af);
+	--on-primary: light-dark(#ffffff, #0b1120);
 }
 
 :root[data-palette="rose"] {
@@ -26,6 +27,7 @@
 	--primary-ring: light-dark(rgba(225, 29, 72, .25), rgba(251, 113, 133, .30));
 	--primary-highlight: light-dark(rgba(225, 29, 72, .12), rgba(251, 113, 133, .18));
 	--border-focus: light-dark(#fecdd3, #9f1239);
+	--on-primary: light-dark(#ffffff, #0b1120);
 }
 
 /* Fallback for browsers without light-dark(): light values only (same as tokens.css) */
@@ -38,6 +40,7 @@
 		--primary-ring: rgba(37, 99, 235, .25);
 		--primary-highlight: rgba(37, 99, 235, .12);
 		--border-focus: #bfdbfe;
+		--on-primary: #ffffff;
 	}
 	:root[data-palette="rose"] {
 		--primary: #e11d48;
@@ -47,5 +50,6 @@
 		--primary-ring: rgba(225, 29, 72, .25);
 		--primary-highlight: rgba(225, 29, 72, .12);
 		--border-focus: #fecdd3;
+		--on-primary: #ffffff;
 	}
 }

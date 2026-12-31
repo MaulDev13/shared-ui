@@ -1,0 +1,32 @@
+/* TABS
+   <div class="tabs" data-tabs>
+     <div class="tabs__list" role="tablist" aria-label="Sections">
+       <button class="tabs__tab" role="tab" id="t1" aria-controls="p1" aria-selected="true" type="button">One</button>
+       <button class="tabs__tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1" type="button">Two</button>
+     </div>
+     <div class="tabs__panel" role="tabpanel" id="p1" aria-labelledby="t1">...</div>
+     <div class="tabs__panel hidden" role="tabpanel" id="p2" aria-labelledby="t2">...</div>
+   </div>
+   Click, or Left/Right/Home/End on a focused tab. shared-ui.js sets aria-selected, tabindex and .hidden.
+   The selected tab also gets .is-active. Variant: .tabs--pills. */
+.tabs__list {
+	display: flex; gap: var(--space-xs); overflow-x: auto;
+	border-bottom: 1px solid var(--border);
+}
+.tabs__tab {
+	flex: none; background: none; border: none; font: inherit;
+	padding: var(--space-sm) var(--space-md); margin-bottom: -1px;
+	border-bottom: 2px solid transparent;
+	color: var(--text-meta); font-size: var(--text-sm); font-weight: var(--font-medium); cursor: pointer;
+	transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+.tabs__tab:hover { color: var(--text-title); }
+.tabs__tab[aria-selected="true"] { color: var(--primary); border-bottom-color: var(--primary); }
+.tabs__tab:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; border-radius: var(--radius-sm); }
+.tabs__panel { padding-top: var(--space-md); }
+.tabs__panel > :last-child { margin-bottom: 0; }
+
+.tabs--pills .tabs__list { border-bottom: none; }
+.tabs--pills .tabs__tab { margin-bottom: 0; border: none; border-radius: var(--radius-full); }
+.tabs--pills .tabs__tab:hover { background: var(--surface-soft); }
+.tabs--pills .tabs__tab[aria-selected="true"] { background: var(--primary-soft); }

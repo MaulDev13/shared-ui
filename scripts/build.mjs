@@ -17,7 +17,10 @@ const sources = [
 	"components/button", "components/card", "components/tag", "components/form",
 	"components/table", "components/alert", "components/navbar", "components/avatar",
 	"components/link", "components/accordion", "components/quote", "components/footer",
-	"components/loading",
+	"components/badge", "components/toggle", "components/modal", "components/tabs",
+	"components/toast", "components/tooltip", "components/pagination", "components/breadcrumb",
+	"components/empty", "components/check", "components/loading",
+	"print", // last, so print rules win over component rules
 ];
 
 const { version } = JSON.parse(read("package.json"));

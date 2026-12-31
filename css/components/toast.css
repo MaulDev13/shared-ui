@@ -1,0 +1,36 @@
+/* TOAST
+   Created by shared-ui.js, not written by hand:
+     SharedUI.toast("Saved", { type: "success" });          // type: info | success | warning | danger
+     <button data-toast="Saved" data-toast-type="success">  // from markup
+     HX-Trigger: {"toast": {"message": "Saved", "type": "success"}}   // from an HTMX response
+   Options: type, duration in ms (default 4000, 0 = stays until closed).
+   The region uses the popover top layer when available, so a toast shows above an open modal. */
+.toast-region {
+	position: fixed; z-index: 100; inset: auto var(--space-md) var(--space-md) auto;
+	display: flex; flex-direction: column; gap: var(--space-sm);
+	width: min(22rem, calc(100% - 2 * var(--space-md)));
+	margin: 0; padding: 0; border: 0; background: transparent; color: inherit; overflow: visible;
+	pointer-events: none;
+}
+.toast {
+	display: flex; align-items: flex-start; gap: var(--space-sm);
+	padding: var(--space-sm) var(--space-md);
+	background: var(--surface); color: var(--text-body); font-size: var(--text-sm);
+	border: 1px solid var(--border); border-left: 4px solid var(--primary);
+	border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+	pointer-events: auto;
+	animation: sui-toast-in var(--transition-normal);
+	transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+.toast--success { border-left-color: var(--success); }
+.toast--warning { border-left-color: var(--warning); }
+.toast--danger { border-left-color: var(--danger); }
+.toast__message { flex: 1; min-width: 0; padding-top: .125rem; overflow-wrap: anywhere; }
+.toast__close {
+	flex: none; width: 1.5rem; height: 1.5rem; border: none; border-radius: var(--radius-full);
+	background: transparent; color: var(--text-meta); font-size: var(--text-lg); line-height: 1; cursor: pointer;
+}
+.toast__close:hover { background: var(--surface-hover); color: var(--text-title); }
+.toast.is-leaving { opacity: 0; transform: translateY(.5rem); }
+
+@keyframes sui-toast-in { from { opacity: 0; transform: translateY(.75rem); } to { opacity: 1; transform: none; } }

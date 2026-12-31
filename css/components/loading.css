@@ -10,3 +10,21 @@
 .htmx-indicator { opacity: 0; transition: opacity var(--transition-fast); }
 .htmx-request .htmx-indicator, .htmx-request.htmx-indicator { opacity: 1; }
 .htmx-request.is-busy { opacity: .6; pointer-events: none; }
+
+/* SKELETON: placeholder shapes while content loads (fits an hx-indicator or an initial hx-get swap).
+   <div class="skeleton skeleton--title"></div>
+   <div class="skeleton skeleton--text"></div> <div class="skeleton skeleton--text" style="width: 60%"></div>
+   Shapes: --text (one line), --title, --block (150px tall, set height inline to change), --circle (avatar-size).
+   Mark the container aria-busy="true" while loading. The shimmer stops under prefers-reduced-motion. */
+.skeleton {
+	display: block; height: 1rem; margin-bottom: var(--space-sm);
+	border-radius: var(--radius-sm);
+	background: linear-gradient(90deg, var(--surface-soft) 25%, var(--surface-hover) 50%, var(--surface-soft) 75%);
+	background-size: 200% 100%;
+	animation: sui-shimmer 1.4s ease-in-out infinite;
+}
+.skeleton--text { height: .875rem; }
+.skeleton--title { height: 1.5rem; width: 50%; }
+.skeleton--block { height: 9.375rem; }
+.skeleton--circle { width: 3rem; height: 3rem; border-radius: var(--radius-full); }
+@keyframes sui-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }

@@ -1,13 +1,29 @@
 /* CARD
-   A standalone .card gets a bottom margin. Cards inside .card-group do not (the group's gap spaces them). */
+   A standalone .card gets a bottom margin. Cards inside .card-group or .card-grid do not (the gap spaces them). */
 .card {
 	background: var(--surface); border: 1px solid var(--border);
 	border-radius: var(--radius-md); padding: var(--space-md); min-width: 0;
 	transition: border-color var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-normal);
 }
 .card-group { display: grid; gap: var(--space-md); margin-bottom: var(--space-md); }
+
+/* CARD GRID: responsive columns that wrap on their own.
+   <div class="card-grid"> <div class="card">...</div> ... </div>
+   Column minimum width: --card-min (default 16rem), e.g. style="--card-min: 12rem".
+   Fixed counts: .card-grid--2 / --3 / --4 (they drop to 1 column under 640px). Cards in a row share height. */
+.card-grid {
+	display: grid; gap: var(--space-md); margin-bottom: var(--space-md);
+	grid-template-columns: repeat(auto-fill, minmax(min(var(--card-min, 16rem), 100%), 1fr));
+}
+.card-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 640px) {
+	.card-grid--2, .card-grid--3, .card-grid--4 { grid-template-columns: 1fr; }
+}
+
 /* :where() gives the selector zero specificity, so any rule can override it */
-.card:where(:not(.card-group > .card)) { margin-bottom: var(--space-md); }
+.card:where(:not(.card-group > .card, .card-grid > .card)) { margin-bottom: var(--space-md); }
 .card--sm { padding: var(--space-sm); }
 .card--soft { background: var(--surface-soft); }
 .card--flat { border: none; box-shadow: none; }

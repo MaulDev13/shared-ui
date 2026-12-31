@@ -24,7 +24,9 @@
 	--text-meta: light-dark(#64748b, #94a3b8);
 	--text-invert: light-dark(#ffffff, #0b1120);
 
-	/* primary */
+	/* primary. --on-primary is the text color ON the accent (buttons, badges): dark on teal for
+	   contrast (white on #14b8a6 is only 2.5:1). Palettes in themes.css set their own. */
+	--on-primary: light-dark(#0f172a, #0b1120);
 	--primary: light-dark(#14b8a6, #2dd4bf);
 	--primary-hover: light-dark(#0d9488, #5eead4);
 	--primary-active: light-dark(#0f766e, #99f6e4);
@@ -36,6 +38,7 @@
 	--success: #10b981;
 	--warning: #f59e0b;
 	--danger: #ef4444;
+	--danger-strong: #dc2626; /* filled danger backgrounds (button, badge): white text on it is 4.8:1 */
 
 	/* spacing */
 	--space-2xs: .125rem;
@@ -99,6 +102,7 @@
 		--text-body: #1e293b;
 		--text-meta: #64748b;
 		--text-invert: #ffffff;
+		--on-primary: #0f172a;
 		--primary: #14b8a6;
 		--primary-hover: #0d9488;
 		--primary-active: #0f766e;

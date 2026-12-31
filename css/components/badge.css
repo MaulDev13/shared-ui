@@ -1,0 +1,22 @@
+/* BADGE
+   Small status or count label. For topics and keywords use .tag instead.
+   <span class="badge">3</span>   <span class="badge badge--success">Online</span>
+   Variants: --primary (default), --neutral, --success, --warning, --danger. Size: --sm. Dot only: --dot.
+   Corner badge: put .badge-anchor around the element and add .badge--corner to the badge. */
+.badge {
+	display: inline-flex; align-items: center; justify-content: center;
+	min-width: 1.25rem; padding: .0625rem var(--space-sm);
+	border-radius: var(--radius-full);
+	background: var(--primary); color: var(--on-primary);
+	font-size: var(--text-xs); font-weight: var(--font-semibold); line-height: 1.25;
+	white-space: nowrap;
+}
+.badge--neutral { background: var(--surface-soft); color: var(--text-body); box-shadow: inset 0 0 0 1px var(--border); }
+.badge--success { background: var(--success); color: #0f172a; }
+.badge--warning { background: var(--warning); color: #1e293b; }
+.badge--danger { background: var(--danger-strong); color: #fff; }
+.badge--sm { min-width: 1rem; padding: 0 var(--space-xs); font-size: .6875rem; }
+.badge--dot { min-width: 0; width: .625rem; height: .625rem; padding: 0; }
+
+.badge-anchor { position: relative; display: inline-flex; }
+.badge--corner { position: absolute; top: 0; right: 0; transform: translate(35%, -35%); box-shadow: 0 0 0 2px var(--surface); }

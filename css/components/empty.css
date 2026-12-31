@@ -1,0 +1,17 @@
+/* EMPTY STATE
+   <div class="empty">
+     <div class="empty__icon" aria-hidden="true">&#128237;</div>
+     <h3 class="empty__title">No messages</h3>
+     <p class="empty__text">When someone writes to you, it shows up here.</p>
+     <div class="empty__actions"><button class="button button--primary">Compose</button></div>
+   </div>
+   Variant: .empty--boxed (dashed border). Good as the response to an HTMX request that found nothing. */
+.empty {
+	display: flex; flex-direction: column; align-items: center; text-align: center;
+	gap: var(--space-sm); padding: var(--space-2xl) var(--space-lg); color: var(--text-meta);
+}
+.empty__icon { font-size: 2.5rem; line-height: 1; }
+.empty__title { margin-bottom: 0; font-size: var(--text-lg); }
+.empty__text { max-width: 28rem; margin-bottom: 0; font-size: var(--text-sm); }
+.empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); margin-top: var(--space-sm); }
+.empty--boxed { border: 1px dashed var(--border-hover); border-radius: var(--radius-md); background: var(--surface-soft); }

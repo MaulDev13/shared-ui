@@ -1,0 +1,44 @@
+/* PRINT
+   Always prints on white with the light palette, hides interactive chrome, and avoids splitting
+   cards and rows across pages. Loaded last so it wins over component rules.
+   Utilities: .no-print (hide on paper), .print-only (show on paper only).
+   Page size and margins (@page) are left to your site. */
+.print-only { display: none; }
+
+@media print {
+	/* Light palette even when the screen is dark */
+	:root, :root[data-theme="light"], :root[data-theme="dark"] { color-scheme: light; }
+
+	body { background: #fff; color: #000; min-height: 0; }
+	.print-only { display: revert; }
+	.no-print, .navbar, .footer, .toast-region, .modal, .tooltip::after,
+	.theme-toggle, .pagination, .breadcrumb, .spinner, .htmx-indicator { display: none !important; }
+
+	/* No shadows, hover lifts or sticky bars */
+	* { box-shadow: none !important; text-shadow: none !important; }
+	.table thead tr { position: static; }
+	.table tbody:hover tr, .table tbody:hover tr:hover { opacity: 1; transform: none; }
+
+	/* Keep boxes and rows whole */
+	.card, .alert, .quote, .table tr, .accordion__item { break-inside: avoid; }
+	h1, h2, h3, h4 { break-after: avoid; }
+
+	/* Show collapsed content: an accordion on paper should be fully open */
+	.accordion__panel.hidden { display: block !important; }
+	.accordion__panel:has(> .accordion__body) { grid-template-rows: 1fr; visibility: visible; margin-top: var(--space-md); }
+	.accordion__icon { display: none; }
+	.tabs__panel.hidden { display: block !important; }
+	.tabs__list { display: none; }
+
+	/* Keep filled labels visible (browsers drop backgrounds by default) */
+	.badge, .tag, .alert, .table th, .avatar {
+		-webkit-print-color-adjust: exact; print-color-adjust: exact;
+	}
+
+	/* Write out link addresses inside prose */
+	.prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; color: var(--text-meta); word-break: break-all; }
+
+	/* Wide tables should not clip on paper */
+	.table-wrapper { overflow: visible; }
+	.table, .table-wrapper > .table { display: table; min-width: 0; white-space: normal; }
+}

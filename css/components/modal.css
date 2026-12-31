@@ -1,0 +1,48 @@
+/* MODAL
+   Built on the native <dialog>: focus is trapped, Esc closes it, and focus returns to the opener.
+   <button class="button button--primary" data-modal-open="m1">Open</button>
+   <dialog id="m1" class="modal" aria-labelledby="m1-title">
+     <div class="modal__header"><h3 id="m1-title">Title</h3>
+       <button class="modal__close" type="button" data-modal-close aria-label="Close">&times;</button></div>
+     <div class="modal__body">Content</div>
+     <div class="modal__footer"><button class="button button--secondary" data-modal-close>Cancel</button></div>
+   </dialog>
+   Sizes: .modal--sm, .modal--lg. A click on the dimmed backdrop closes it.
+   Keep .modal__header/__body/__footer directly inside the dialog with no padding on the dialog itself. */
+.modal {
+	/* the global reset sets margin: 0, so re-center explicitly */
+	margin: auto; padding: 0;
+	width: min(32rem, calc(100% - 2 * var(--space-md))); max-height: calc(100dvh - 2 * var(--space-xl));
+	background: var(--surface); color: var(--text-body);
+	border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);
+	overflow: hidden;
+}
+.modal[open] { display: flex; flex-direction: column; animation: sui-modal-in var(--transition-normal); }
+.modal::backdrop { background: rgba(15, 23, 42, .55); backdrop-filter: blur(2px); }
+.modal[open]::backdrop { animation: sui-fade-in var(--transition-normal); }
+.modal--sm { width: min(22rem, calc(100% - 2 * var(--space-md))); }
+.modal--lg { width: min(48rem, calc(100% - 2 * var(--space-md))); }
+
+.modal__header {
+	display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+	padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--border);
+}
+.modal__header > :first-child { margin-bottom: 0; }
+.modal__body { padding: var(--space-lg); overflow-y: auto; }
+.modal__body > :last-child { margin-bottom: 0; }
+.modal__footer {
+	display: flex; justify-content: flex-end; gap: var(--space-sm);
+	padding: var(--space-md) var(--space-lg); border-top: 1px solid var(--border); background: var(--surface-soft);
+}
+.modal__close {
+	flex: none; width: 2rem; height: 2rem; border: none; border-radius: var(--radius-full);
+	background: transparent; color: var(--text-meta); font-size: var(--text-xl); line-height: 1; cursor: pointer;
+	transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.modal__close:hover { background: var(--surface-hover); color: var(--text-title); }
+
+/* Stop the page behind from scrolling while a modal is open */
+body:has(dialog.modal[open]) { overflow: hidden; }
+
+@keyframes sui-modal-in { from { opacity: 0; transform: translateY(.5rem) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes sui-fade-in { from { opacity: 0; } to { opacity: 1; } }

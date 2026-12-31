@@ -10,15 +10,16 @@
 		box-shadow var(--transition-fast), transform var(--transition-fast);
 }
 .button:hover { text-decoration: none; }
-.button--primary { background: var(--primary); color: var(--text-invert); box-shadow: var(--shadow-sm); }
-.button--primary:hover { background: var(--primary-hover); color: var(--text-invert); transform: translateY(-1px); box-shadow: var(--shadow-md); }
-.button--primary:active { background: var(--primary-active); transform: translateY(0); }
+.button--primary { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-sm); }
+.button--primary:hover { background: var(--primary-hover); color: var(--on-primary); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+/* Pressed keeps the hover color: --primary-active is too dark for --on-primary text on teal */
+.button--primary:active { background: var(--primary-hover); transform: translateY(0); box-shadow: var(--shadow-sm); }
 .button--secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text-body); }
 .button--secondary:hover { background: var(--surface-soft); border-color: var(--border-hover); color: var(--text-body); }
 .button--ghost { background: transparent; color: var(--text-meta); }
 .button--ghost:hover { background: var(--primary-soft); color: var(--text-title); }
-.button--danger { background: var(--danger); color: var(--text-invert); }
-.button--danger:hover { filter: brightness(.92); color: var(--text-invert); }
+.button--danger { background: var(--danger-strong); color: #fff; }
+.button--danger:hover { filter: brightness(.92); color: #fff; }
 .button--sm { padding: .25rem .5rem; font-size: var(--text-xs); }
 .button--lg { padding: 1rem 1.5rem; font-size: var(--text-md); }
 .button--secondary[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }

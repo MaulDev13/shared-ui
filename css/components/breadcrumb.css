@@ -1,0 +1,16 @@
+/* BREADCRUMB
+   <nav class="breadcrumb" aria-label="Breadcrumb">
+     <ol class="breadcrumb__list">
+       <li class="breadcrumb__item"><a href="/">Home</a></li>
+       <li class="breadcrumb__item"><a href="/docs">Docs</a></li>
+       <li class="breadcrumb__item" aria-current="page">Current</li>
+     </ol>
+   </nav>
+   The separator is drawn by CSS. Long trails wrap. */
+.breadcrumb { margin-bottom: var(--space-md); font-size: var(--text-sm); }
+.breadcrumb__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); list-style: none; }
+.breadcrumb__item { display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--text-meta); }
+.breadcrumb__item + .breadcrumb__item::before { content: "/"; color: var(--border-hover); }
+.breadcrumb__item a { color: var(--text-meta); text-decoration: none; transition: color var(--transition-fast); }
+.breadcrumb__item a:hover { color: var(--primary); text-decoration: underline; }
+.breadcrumb__item[aria-current="page"] { color: var(--text-title); font-weight: var(--font-medium); }

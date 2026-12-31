@@ -77,6 +77,144 @@
 			</div>
 		</section>
 
+		<section class="card">
+			<h2>Card grid</h2>
+			<p class="text-meta">Columns wrap on their own. Use <code>.card-grid--3</code> for a fixed count.</p>
+			<div class="card-grid">
+				<div class="card card--interactive"><h3>One</h3><p class="text-meta">Cards in a row share the same height.</p></div>
+				<div class="card card--interactive"><h3>Two</h3><p class="text-meta">No margin needed: the grid gap spaces them.</p></div>
+				<div class="card card--interactive"><h3>Three</h3><p class="text-meta">Narrow screens drop to one column.</p></div>
+				<div class="card card--interactive"><h3>Four</h3><p class="text-meta">Set <code>--card-min</code> to change the minimum width.</p></div>
+			</div>
+		</section>
+
+		<section class="card">
+			<h2>Toggle and badge</h2>
+			<div class="row">
+				<label class="toggle"><input class="toggle__input" type="checkbox" role="switch" checked><span class="toggle__track" aria-hidden="true"></span><span class="toggle__label">Notifications</span></label>
+				<label class="toggle toggle--sm"><input class="toggle__input" type="checkbox" role="switch"><span class="toggle__track" aria-hidden="true"></span><span class="toggle__label">Small</span></label>
+				<label class="toggle"><input class="toggle__input" type="checkbox" role="switch" disabled><span class="toggle__track" aria-hidden="true"></span><span class="toggle__label">Disabled</span></label>
+			</div>
+			<div class="row" style="margin-top: var(--space-md)">
+				<span class="badge">3</span>
+				<span class="badge badge--neutral">Neutral</span>
+				<span class="badge badge--success">Online</span>
+				<span class="badge badge--warning">Pending</span>
+				<span class="badge badge--danger">Failed</span>
+				<span class="badge badge--sm">sm</span>
+				<span class="badge badge--success badge--dot" aria-label="online"></span>
+				<span class="badge-anchor"><button class="button button--secondary">Inbox</button><span class="badge badge--danger badge--sm badge--corner">9</span></span>
+			</div>
+		</section>
+
+		<section class="card">
+			<h2>Modal</h2>
+			<div class="row">
+				<button class="button button--primary" data-modal-open="demo-modal">Open modal</button>
+				<button class="button button--secondary" data-modal-open="htmx-modal" hx-get="fragments/table.html" hx-target="#htmx-modal-body">Open modal with HTMX content</button>
+			</div>
+			<dialog id="demo-modal" class="modal" aria-labelledby="demo-modal-title">
+				<div class="modal__header">
+					<h3 id="demo-modal-title">Confirm</h3>
+					<button class="modal__close" type="button" data-modal-close aria-label="Close">&times;</button>
+				</div>
+				<div class="modal__body"><p>Esc, the close button or a click on the backdrop closes this.</p></div>
+				<div class="modal__footer">
+					<button class="button button--secondary" type="button" data-modal-close>Cancel</button>
+					<button class="button button--primary" type="button" data-modal-close>OK</button>
+				</div>
+			</dialog>
+			<dialog id="htmx-modal" class="modal modal--lg" aria-labelledby="htmx-modal-title">
+				<div class="modal__header">
+					<h3 id="htmx-modal-title">Loaded with HTMX</h3>
+					<button class="modal__close" type="button" data-modal-close aria-label="Close">&times;</button>
+				</div>
+				<div class="modal__body" id="htmx-modal-body"><span class="spinner"></span></div>
+			</dialog>
+		</section>
+
+		<section class="card">
+			<h2>Tabs</h2>
+			<div class="tabs" data-tabs>
+				<div class="tabs__list" role="tablist" aria-label="Demo tabs">
+					<button class="tabs__tab is-active" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true" type="button">Overview</button>
+					<button class="tabs__tab" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" tabindex="-1" type="button">Details</button>
+					<button class="tabs__tab" role="tab" id="tab-c" aria-controls="panel-c" aria-selected="false" tabindex="-1" type="button">Settings</button>
+				</div>
+				<div class="tabs__panel" role="tabpanel" id="panel-a" aria-labelledby="tab-a"><p>Click a tab, or focus one and use the arrow keys, Home and End.</p></div>
+				<div class="tabs__panel hidden" role="tabpanel" id="panel-b" aria-labelledby="tab-b"><p>Second panel.</p></div>
+				<div class="tabs__panel hidden" role="tabpanel" id="panel-c" aria-labelledby="tab-c"><p>Third panel.</p></div>
+			</div>
+			<div class="tabs tabs--pills" data-tabs style="margin-top: var(--space-md)">
+				<div class="tabs__list" role="tablist" aria-label="Pill tabs">
+					<button class="tabs__tab is-active" role="tab" id="tab-d" aria-controls="panel-d" aria-selected="true" type="button">Pills</button>
+					<button class="tabs__tab" role="tab" id="tab-e" aria-controls="panel-e" aria-selected="false" tabindex="-1" type="button">Variant</button>
+				</div>
+				<div class="tabs__panel" role="tabpanel" id="panel-d" aria-labelledby="tab-d"><p>.tabs--pills</p></div>
+				<div class="tabs__panel hidden" role="tabpanel" id="panel-e" aria-labelledby="tab-e"><p>Same behavior, different look.</p></div>
+			</div>
+		</section>
+
+		<section class="card">
+			<h2>Toast and tooltip</h2>
+			<div class="row">
+				<button class="button button--secondary" data-toast="Saved your changes" data-toast-type="success">Success toast</button>
+				<button class="button button--secondary" data-toast="Something is off" data-toast-type="warning">Warning toast</button>
+				<button class="button button--secondary" data-toast="Could not save" data-toast-type="danger">Danger toast</button>
+				<button class="button button--secondary" data-toast="Just so you know">Info toast</button>
+			</div>
+			<p class="text-meta" style="margin-top: var(--space-sm)">From HTMX, send the header <code>HX-Trigger: {"toast": {"message": "Saved", "type": "success"}}</code>.</p>
+			<div class="row" style="margin-top: var(--space-lg)">
+				<button class="button button--ghost tooltip" data-tooltip="Above (default)">Top</button>
+				<button class="button button--ghost tooltip tooltip--bottom" data-tooltip="Below the button">Bottom</button>
+				<button class="button button--ghost tooltip tooltip--left" data-tooltip="To the left">Left</button>
+				<button class="button button--ghost tooltip tooltip--right" data-tooltip="To the right">Right</button>
+			</div>
+		</section>
+
+		<section class="card">
+			<h2>Breadcrumb and pagination</h2>
+			<nav class="breadcrumb" aria-label="Breadcrumb">
+				<ol class="breadcrumb__list">
+					<li class="breadcrumb__item"><a href="#">Home</a></li>
+					<li class="breadcrumb__item"><a href="#">Docs</a></li>
+					<li class="breadcrumb__item" aria-current="page">Components</li>
+				</ol>
+			</nav>
+			<nav class="pagination" aria-label="Pagination">
+				<a class="pagination__item" aria-disabled="true" aria-label="Previous page">&lsaquo;</a>
+				<a class="pagination__item" href="#">1</a>
+				<a class="pagination__item is-active" href="#" aria-current="page">2</a>
+				<a class="pagination__item" href="#">3</a>
+				<span class="pagination__gap" aria-hidden="true">&hellip;</span>
+				<a class="pagination__item" href="#">9</a>
+				<a class="pagination__item" href="#" aria-label="Next page">&rsaquo;</a>
+			</nav>
+		</section>
+
+		<section class="card">
+			<h2>Empty state and skeleton</h2>
+			<div class="card-grid">
+				<div class="empty empty--boxed">
+					<div class="empty__icon" aria-hidden="true">&#128237;</div>
+					<h3 class="empty__title">No messages</h3>
+					<p class="empty__text">When someone writes to you, it shows up here.</p>
+					<div class="empty__actions"><button class="button button--primary" type="button">Compose</button></div>
+				</div>
+				<div aria-busy="true" aria-label="Loading">
+					<div class="row" style="flex-wrap: nowrap; align-items: flex-start">
+						<div class="skeleton skeleton--circle"></div>
+						<div style="flex: 1">
+							<div class="skeleton skeleton--title"></div>
+							<div class="skeleton skeleton--text"></div>
+							<div class="skeleton skeleton--text" style="width: 70%"></div>
+						</div>
+					</div>
+					<div class="skeleton skeleton--block"></div>
+				</div>
+			</div>
+		</section>
+
 		<section class="card-group">
 			<div class="alert">Info alert</div>
 			<div class="alert alert--success">Success alert</div>
@@ -86,10 +224,23 @@
 
 		<section id="forms" class="card">
 			<h2>Forms</h2>
-			<div class="field"><label for="n">Name</label><input id="n" class="input" placeholder="Your name"></div>
-			<div class="field"><label for="s">Select</label><select id="s" class="select"><option>One</option><option>Two</option></select></div>
+			<div class="form-row form-row--2">
+				<div class="field"><label for="n">Name</label><input id="n" class="input" placeholder="Your name"></div>
+				<div class="field"><label for="s">Select</label><select id="s" class="select"><option>One</option><option>Two</option></select><span class="field-hint">Two fields in one .form-row</span></div>
+			</div>
+			<div class="check-group check-group--inline">
+				<label class="check"><input type="checkbox" checked> Remember me</label>
+				<label class="check"><input type="checkbox"> Newsletter</label>
+				<label class="check"><input type="checkbox" disabled> Disabled</label>
+			</div>
+			<div class="check-group check-group--inline">
+				<label class="check"><input type="radio" name="plan" checked> Free</label>
+				<label class="check"><input type="radio" name="plan"> Pro</label>
+				<label class="check"><input type="radio" name="plan" disabled> Team</label>
+			</div>
 			<div class="field field--error"><label for="e">Email</label><input id="e" class="input" value="invalid"><span class="field-error">Invalid email</span></div>
 			<div class="field"><label for="m">Message</label><textarea id="m" class="textarea"></textarea></div>
+			<div class="form-actions"><button class="button button--secondary" type="button">Cancel</button><button class="button button--primary" type="button">Send</button></div>
 		</section>
 
 		<section id="table" class="card">

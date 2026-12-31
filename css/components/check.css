@@ -1,0 +1,37 @@
+/* CHECKBOX AND RADIO
+   A styled native input, so forms, labels and keyboard all work.
+   <label class="check"><input type="checkbox"> Remember me</label>
+   <label class="check"><input type="radio" name="plan" value="a" checked> Plan A</label>
+   Several in a column: wrap in .check-group (add .check-group--inline for a row).
+   Indeterminate checkboxes (input.indeterminate = true) show a dash. */
+.check {
+	display: inline-flex; align-items: center; gap: var(--space-sm);
+	font-size: var(--text-sm); color: var(--text-body); cursor: pointer; user-select: none;
+}
+.check input[type="checkbox"], .check input[type="radio"] {
+	appearance: none; -webkit-appearance: none;
+	flex: none; display: inline-grid; place-content: center;
+	width: 1.125rem; height: 1.125rem; margin: 0;
+	background: var(--surface); border: 1px solid var(--border-hover);
+	cursor: inherit;
+	transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.check input[type="checkbox"] { border-radius: .3125rem; }
+.check input[type="radio"] { border-radius: 50%; }
+.check input::before {
+	content: ""; width: .625rem; height: .625rem;
+	background: var(--on-primary); transform: scale(0);
+	transition: transform var(--transition-fast);
+}
+.check input[type="checkbox"]::before { clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%); }
+.check input[type="radio"]::before { border-radius: 50%; width: .5rem; height: .5rem; }
+.check input:checked, .check input[type="checkbox"]:indeterminate { background: var(--primary); border-color: var(--primary); }
+.check input:checked::before { transform: scale(1); }
+.check input[type="checkbox"]:indeterminate::before { clip-path: none; height: .125rem; border-radius: 1px; transform: scale(1); }
+.check:hover input:not(:disabled) { border-color: var(--primary); }
+.check input:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; box-shadow: 0 0 0 3px var(--primary-ring); }
+.check input:disabled { opacity: .5; cursor: not-allowed; }
+.check:has(input:disabled) { color: var(--text-meta); cursor: not-allowed; }
+
+.check-group { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); margin-bottom: var(--space-md); }
+.check-group--inline { flex-direction: row; flex-wrap: wrap; gap: var(--space-md); }

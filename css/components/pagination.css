@@ -1,0 +1,25 @@
+/* PAGINATION
+   <nav class="pagination" aria-label="Pagination">
+     <a class="pagination__item" href="?p=1" aria-label="Previous page">&lsaquo;</a>
+     <a class="pagination__item" href="?p=1">1</a>
+     <a class="pagination__item is-active" href="?p=2" aria-current="page">2</a>
+     <span class="pagination__gap" aria-hidden="true">&hellip;</span>
+     <a class="pagination__item" href="?p=9">9</a>
+     <a class="pagination__item" aria-disabled="true" aria-label="Next page">&rsaquo;</a>
+   </nav>
+   Items can be <a> or <button>. With HTMX, put hx-get and hx-target on each item. */
+.pagination { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
+.pagination__item {
+	display: inline-flex; align-items: center; justify-content: center;
+	min-width: 2.25rem; height: 2.25rem; padding: 0 var(--space-sm);
+	background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+	color: var(--text-body); font: inherit; font-size: var(--text-sm); font-weight: var(--font-medium);
+	text-decoration: none; cursor: pointer;
+	transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.pagination__item:hover { background: var(--surface-soft); border-color: var(--border-hover); color: var(--text-title); text-decoration: none; }
+.pagination__item.is-active, .pagination__item[aria-current="page"] {
+	background: var(--primary); border-color: var(--primary); color: var(--on-primary);
+}
+.pagination__item[aria-disabled="true"], .pagination__item:disabled { opacity: .5; cursor: not-allowed; pointer-events: none; }
+.pagination__gap { min-width: 1.5rem; text-align: center; color: var(--text-meta); }
