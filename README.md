@@ -71,7 +71,8 @@ Sites that use the Pages link can get the same rules by copying `templates/site-
 | `templates/site-agents.md` | The rules block the installer writes into a site's `AGENTS.md`. Edit it here to change the rules for every site. |
 | `dist/` | The built files that sites load. Generated, do not edit by hand. |
 | `AGENTS.md` | Rules and structure for AI agents and contributors working in this repo. |
-| `index.html` | Demo page showing every component. |
+| `index.html` | Docs and demo page: how to install and use the kit, and every component. |
+| `assets/` | Favicons for the docs page. Not part of the kit. |
 | `fragments/table.html` | A piece of HTML the demo loads with HTMX. Only used by the demo. |
 | `package.json` | Name, version, the `npm run build` command, and the `bin` entry that makes `npx` run the installer. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |

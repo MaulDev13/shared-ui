@@ -4,6 +4,9 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>shared-ui</title>
+	<link rel="icon" href="assets/favicon.ico" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 	<!-- 1. Pre-paint theme: inline, before the stylesheet, so there is no flash.
 	        Key must match <html data-theme-key> (default "shared-ui-theme"). -->
 	<script>try{var t=localStorage.getItem("shared-ui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -12,11 +15,22 @@
 	<!-- 3. Behavior: deferred, does not block rendering. -->
 	<script src="dist/shared-ui.js" defer></script>
 	<script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+	<style>
+		/* Demo page only: code blocks and lists for the docs section. Not part of the kit. */
+		.docs pre { margin: 0 0 var(--space-md); padding: var(--space-md); background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow-x: auto; font-size: var(--text-sm); line-height: var(--leading-normal); }
+		.docs code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+		.docs :not(pre) > code { background: var(--surface-soft); padding: 0 var(--space-xs); border-radius: var(--radius-sm); font-size: .9em; }
+		.docs ol, .docs ul { padding-left: var(--space-xl); margin-bottom: var(--space-md); }
+		.docs li { margin-bottom: var(--space-xs); }
+		.docs .table-wrapper, .docs .alert { margin-bottom: var(--space-md); }
+	</style>
 </head>
 <body>
 	<nav class="navbar card">
 		<div class="nav-group">
-			<a class="nav-btn is-active" href="#buttons">Buttons</a>
+			<a class="nav-btn is-active" href="#install">Install</a>
+			<a class="nav-btn" href="#use">Use</a>
+			<a class="nav-btn" href="#buttons">Components</a>
 			<a class="nav-btn" href="#cards">Cards</a>
 			<div class="nav-dropdown">
 				<button class="nav-btn nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
@@ -36,7 +50,116 @@
 	</nav>
 
 	<main class="container">
-		<section class="card">
+		<header class="card docs">
+			<h1>shared-ui</h1>
+			<p>A small UI kit in plain HTML, CSS and JavaScript, made for HTMX. No framework, no build step, no dependencies. You add classes to your HTML, and one small script handles the theme toggle, modals, tabs, toasts and table sorting.</p>
+			<div class="row">
+				<a class="button button--primary" href="#install">Install</a>
+				<a class="button button--secondary" href="#buttons">See components</a>
+				<a class="button button--ghost" href="https://github.com/MaulDev13/shared-ui">GitHub</a>
+			</div>
+		</header>
+
+		<section id="install" class="card docs">
+			<h2>Install in another project</h2>
+			<p>Pick one of three ways. All of them give you the same two files: <code>shared-ui.min.css</code> and <code>shared-ui.js</code>.</p>
+			<div class="tabs" data-tabs>
+				<div class="tabs__list" role="tablist" aria-label="Install options">
+					<button class="tabs__tab is-active" role="tab" id="install-tab-link" aria-controls="install-link" aria-selected="true" type="button">Link (GitHub Pages)</button>
+					<button class="tabs__tab" role="tab" id="install-tab-npx" aria-controls="install-npx" aria-selected="false" tabindex="-1" type="button">Copy with npx</button>
+					<button class="tabs__tab" role="tab" id="install-tab-manual" aria-controls="install-manual" aria-selected="false" tabindex="-1" type="button">Copy by hand</button>
+				</div>
+
+				<div class="tabs__panel" role="tabpanel" id="install-link" aria-labelledby="install-tab-link">
+					<p>Nothing to install. Paste this into the <code>&lt;head&gt;</code> of every page, in this order:</p>
+<pre><code>&lt;!-- 1. Applies the saved theme before first paint (no flash) --&gt;
+&lt;script&gt;try{var t=localStorage.getItem("shared-ui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}&lt;/script&gt;
+
+&lt;!-- 2. Styles --&gt;
+&lt;link rel="stylesheet" href="https://mauldev13.github.io/shared-ui/dist/shared-ui.min.css"&gt;
+
+&lt;!-- 3. Behavior --&gt;
+&lt;script src="https://mauldev13.github.io/shared-ui/dist/shared-ui.js" defer&gt;&lt;/script&gt;</code></pre>
+					<div class="alert">These URLs always serve the latest <code>main</code>. Every site updates about a minute after you push, and a broken push reaches every site too.</div>
+				</div>
+
+				<div class="tabs__panel hidden" role="tabpanel" id="install-npx" aria-labelledby="install-tab-npx">
+					<p>The project keeps its own copy and updates only when you run the command. In the project folder:</p>
+<pre><code>npx github:MaulDev13/shared-ui#main</code></pre>
+					<p>The part after <code>#</code> is the branch. Add options after it, for example <code>npx github:MaulDev13/shared-ui#main --palette ocean</code>.</p>
+					<ol>
+						<li>It copies the two files into <code>vendor/shared-ui/</code>.</li>
+						<li>It saves the <code>&lt;head&gt;</code> snippet to <code>vendor/shared-ui/head.html</code> and prints it. Paste it into your pages once.</li>
+						<li>It adds a rules block to the project's <code>AGENTS.md</code>, so AI agents stay on the kit's tokens and classes. Your own text in that file is kept.</li>
+					</ol>
+					<div class="table-wrapper">
+						<table class="table is-compact">
+							<thead><tr><th>Option</th><th>Meaning</th></tr></thead>
+							<tbody>
+								<tr><td><code>--palette ocean</code></td><td><code>teal</code> (default), <code>ocean</code> or <code>rose</code></td></tr>
+								<tr><td><code>--dir assets/ui</code></td><td>Folder inside the project (default <code>vendor/shared-ui</code>)</td></tr>
+								<tr><td><code>--no-agents</code></td><td>Do not touch <code>AGENTS.md</code></td></tr>
+							</tbody>
+						</table>
+					</div>
+					<p><strong>To update</strong>, run the same command again. It overwrites <code>vendor/shared-ui/</code> and the marked <code>AGENTS.md</code> block, and nothing else.</p>
+					<div class="alert alert--warning">Needs Node 18 or newer and git on the machine. The project itself needs no <code>package.json</code> or <code>npm install</code>. The first run asks "Ok to proceed?"; answer <code>y</code>, or add <code>--yes</code> after <code>npx</code>.</div>
+				</div>
+
+				<div class="tabs__panel hidden" role="tabpanel" id="install-manual" aria-labelledby="install-tab-manual">
+					<p>Download the two files and put them in your project, for example in <code>vendor/shared-ui/</code>:</p>
+					<ul>
+						<li><a class="link" href="dist/shared-ui.min.css" download>shared-ui.min.css</a></li>
+						<li><a class="link" href="dist/shared-ui.js" download>shared-ui.js</a></li>
+					</ul>
+					<p>Then use the snippet from the first tab, with your own paths:</p>
+<pre><code>&lt;link rel="stylesheet" href="/vendor/shared-ui/shared-ui.min.css"&gt;
+&lt;script src="/vendor/shared-ui/shared-ui.js" defer&gt;&lt;/script&gt;</code></pre>
+					<p>To update, download them again.</p>
+				</div>
+			</div>
+
+			<h3>Which one?</h3>
+			<div class="table-wrapper">
+				<table class="table is-compact">
+					<thead><tr><th>Way</th><th>Updates</th><th>Needs</th></tr></thead>
+					<tbody>
+						<tr><td>Link</td><td>Automatic, on every push to <code>main</code></td><td>Nothing</td></tr>
+						<tr><td>npx</td><td>When you run the command</td><td>Node 18+ and git</td></tr>
+						<tr><td>By hand</td><td>When you download again</td><td>Nothing</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+
+		<section id="use" class="card docs">
+			<h2>Use it</h2>
+			<h3>Add classes</h3>
+<pre><code>&lt;button class="button button--primary"&gt;Save&lt;/button&gt;
+&lt;div class="card"&gt;&lt;h3&gt;Title&lt;/h3&gt;&lt;p&gt;Content&lt;/p&gt;&lt;/div&gt;
+&lt;span class="tag tag--primary"&gt;New&lt;/span&gt;</code></pre>
+			<p>Every component on this page shows its classes below. The <a class="link" href="https://github.com/MaulDev13/shared-ui#components">README</a> lists them all.</p>
+
+			<h3>Palette</h3>
+			<p>Teal is the default. For another, set it on the root tag: <code>&lt;html data-palette="ocean"&gt;</code> or <code>"rose"</code>. <a class="link" href="#palette">Try them below</a>.</p>
+
+			<h3>Light and dark</h3>
+			<p>The theme follows the OS. To add a toggle button (like the one in the top bar), use:</p>
+<pre><code>&lt;button class="nav-btn theme-toggle" data-theme-toggle aria-label="Toggle theme"&gt;
+  &lt;span data-theme-icon&gt;&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+
+			<h3>Your own CSS</h3>
+			<p>Load it after the kit, and build it from tokens such as <code>var(--primary)</code>, <code>var(--surface)</code> and <code>var(--space-md)</code>. With tokens, dark mode and palettes work without extra CSS.</p>
+<pre><code>.my-banner { background: var(--primary-soft); padding: var(--space-lg); border-radius: var(--radius-md); }</code></pre>
+
+			<h3>HTMX</h3>
+			<p>Everything works on content that HTMX swaps in, with no setup. An HTMX response can show a toast by sending <code>HX-Trigger: {"toast": {"message": "Saved", "type": "success"}}</code>.</p>
+		</section>
+
+		<h2 style="margin-top: var(--space-xl)">Components</h2>
+
+		<section id="palette" class="card">
 			<h2>Color palette</h2>
 			<div class="row">
 				<button class="button button--secondary" data-palette-set="teal" aria-pressed="true">Teal (default)</button>
@@ -290,6 +413,6 @@
 			</div>
 		</section>
 	</main>
-	<footer class="footer">shared-ui &middot; MIT License</footer>
+	<footer class="footer">shared-ui &middot; MIT License &middot; <a href="https://github.com/MaulDev13/shared-ui">GitHub</a></footer>
 </body>
 </html>

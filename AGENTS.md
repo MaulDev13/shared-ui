@@ -19,7 +19,8 @@ scripts/build.mjs       joins css/ and js/ into dist/
 scripts/install.mjs     copies dist/ into another project (npx github:MaulDev13/shared-ui#branch)
 templates/              rules block the installer writes into a site's AGENTS.md
 dist/                   BUILT output, committed because GitHub Pages serves it
-index.html              demo of every component
+index.html              docs (install, use) and demo of every component
+assets/                 favicons for index.html (not shipped in dist/)
 fragments/              HTML snippets the demo loads with HTMX
 ```
 
