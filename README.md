@@ -1,46 +1,12 @@
-# shared-ui
+﻿# shared-ui
 
 A small UI kit in plain HTML, CSS and JavaScript, made to work with HTMX. No framework, no dependencies, no CDN. You add classes to your HTML; a small script handles the few things CSS can't do (theme toggle, accordion, table sort).
 
 Class names and colors follow [mauldev13.github.io](https://github.com/MaulDev13/mauldev13.github.io). This repo is the source of truth for them.
 
-## Install in a project (one command)
+## Use it in a project
 
-The installer copies the kit into your project, saves the `<head>` snippet, and adds a short rules block to the project's `AGENTS.md` so every site (and its AI agent) stays on the same palette.
-
-**From a clone of this repo** (after `npm run build`):
-
-```
-node scripts/install.mjs ../my-site
-node scripts/install.mjs ../my-site --palette ocean
-```
-
-**Without a clone** (downloads the installer, then the kit, from GitHub):
-
-```
-# PowerShell
-iwr https://raw.githubusercontent.com/MaulDev13/shared-ui/main/scripts/install.mjs -OutFile $env:TEMP\shared-ui-install.mjs; node $env:TEMP\shared-ui-install.mjs .
-
-# bash
-curl -fsSL https://raw.githubusercontent.com/MaulDev13/shared-ui/main/scripts/install.mjs -o /tmp/shared-ui-install.mjs && node /tmp/shared-ui-install.mjs .
-```
-
-Run it from the project folder (the `.` at the end). It needs Node 18 or newer and no `npm install`.
-
-| Option | Meaning |
-| --- | --- |
-| `--palette ocean` | `teal` (default), `ocean` or `rose`. Written into the snippet and `AGENTS.md`. |
-| `--dir assets/ui` | Folder inside the project (default `vendor/shared-ui`). |
-| `--no-agents` | Do not touch the project's `AGENTS.md`. |
-| `--remote` | Download from GitHub even when run from a clone. |
-
-It writes `shared-ui.min.css`, `shared-ui.js`, `head.html` and a "do not edit" `README.txt` into the folder. It then prints the snippet to paste into your `<head>`. Your existing `AGENTS.md` text is kept: the installer only adds or replaces its own block, marked by `<!-- shared-ui:start -->` and `<!-- shared-ui:end -->`.
-
-**To update a site**, run the same command again. It overwrites the vendored files and the marked block, and nothing else.
-
-## Quick start (manual)
-
-Prefer to do it by hand? Put this in your `<head>`, in this order:
+Put this in your `<head>`, in this order:
 
 ```html
 <!-- 1. Applies the saved theme before first paint (no flash) -->
@@ -53,7 +19,7 @@ Prefer to do it by hand? Put this in your `<head>`, in this order:
 <script src="https://mauldev13.github.io/shared-ui/dist/shared-ui.js" defer></script>
 ```
 
-Then use the classes:
+Then add classes:
 
 ```html
 <button class="button button--primary">Save</button>
@@ -61,8 +27,26 @@ Then use the classes:
 <span class="tag tag--primary">New</span>
 ```
 
-To freeze a version, copy the three files from `dist/` into your own project (for example `/vendor/shared-ui/`) and link to those instead. The URLs above always serve the latest `main`.
+There is nothing to install. The URLs serve the latest `main`, so every site updates when you push. Site CSS goes after the kit's `<link>`. For a palette other than teal, set it on the root tag: `<html data-palette="ocean">`.
 
+To freeze a version instead, copy `shared-ui.min.css` and `shared-ui.js` from `dist/` into the project and link those.
+
+### Keep sites consistent (optional)
+
+Paste this into the site's `AGENTS.md` so an AI agent or teammate stays on the kit:
+
+```markdown
+## UI: shared-ui
+
+This site links shared-ui from https://mauldev13.github.io/shared-ui/dist/ (source: github.com/MaulDev13/shared-ui).
+
+- Use shared-ui classes first (`.button`, `.card`, `.tag`, `.table`, `.modal`, `.field`, ...). Examples: README.md and index.html in the shared-ui repo.
+- Colors, spacing, radius, fonts and shadows come only from tokens: `var(--primary)`, `var(--surface)`, `var(--text-body)`, `var(--space-md)`. Text on the accent color uses `var(--on-primary)`.
+- No hex, `rgb()` or `hsl()` colors and no redefined tokens in site CSS. Dark mode then works with no extra CSS.
+- Site-only CSS goes in its own file, loaded after the kit.
+- Missing a component or palette? Add it to shared-ui, not to this site.
+- Palette is set only on the `<html>` tag (`data-palette`). Keep it the same as the sibling sites.
+```
 ## What's in the repo
 
 | Path | What it is |
@@ -74,8 +58,6 @@ To freeze a version, copy the three files from `dist/` into your own project (fo
 | `css/print.css` | Print rules: white page, hides navigation, keeps cards whole, opens accordions. Loaded last. |
 | `js/shared-ui.js` | The only script: theme toggle, palette switch, accordion, nav dropdown, table sort and select, modal, tabs, toast. |
 | `scripts/build.mjs` | Build script. Joins everything in `css/` and `js/` into `dist/`. |
-| `scripts/install.mjs` | Installer. Copies the kit into another project, writes its `<head>` snippet and the `AGENTS.md` block. |
-| `templates/site-agents.md` | The rules block the installer adds to a site's `AGENTS.md`. Edit it here to change the rules for every site. |
 | `dist/` | The built files that sites load. Generated, do not edit by hand. |
 | `AGENTS.md` | Rules and structure for AI agents and contributors working in this repo. |
 | `index.html` | Demo page showing every component. |
@@ -104,7 +86,7 @@ Add a toggle button anywhere:
 </button>
 ```
 
-The choice is saved in `localStorage` as `shared-ui-theme`. To use another key, set `<html data-theme-key="theme">` and use the same key in the snippet from Quick start.
+The choice is saved in `localStorage` as `shared-ui-theme`. To use another key, set `<html data-theme-key="theme">` and use the same key in the snippet above.
 
 ## Color palettes
 

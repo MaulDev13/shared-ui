@@ -16,8 +16,6 @@ css/components/*.css    one file per component
 js/shared-ui.js         the only script (theme, palette, accordion, dropdown, table, modal, tabs, toast)
 css/print.css           print rules, listed LAST in the build so they win over components
 scripts/build.mjs       joins css/ and js/ into dist/
-scripts/install.mjs     installs the kit into another project (files, head snippet, AGENTS.md block)
-templates/              text the installer writes into sites (site-agents.md)
 dist/                   BUILT output, committed because GitHub Pages serves it
 index.html              demo of every component
 fragments/              HTML snippets the demo loads with HTMX
