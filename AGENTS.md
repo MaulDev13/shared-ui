@@ -47,65 +47,6 @@ There is no test suite or linter. Verify by building, then opening the demo in l
 11. **Print:** a new component that is interactive-only (menus, toasts, overlays) should be hidden in `css/print.css`; one that hides content (collapsed panels) should open it there.
 12. **No tags, releases, or CDN URLs.** `main` is the only version. Do not add `raw.githubusercontent.com` links (wrong content type for CSS).
 
-## Using shared-ui in another site (vendor)
-
-Goal: every site that vendors shared-ui looks like the same family. The rule is simple: **the site never defines its own colors; it picks a palette and uses the tokens.** The installer does the setup and puts the site rules into that site's `AGENTS.md` for you.
-
-### Set up (once per site)
-
-**Use the installer.** From a clone of this repo (run `npm run build` first), or with the download one-liner in `README.md` (no clone needed):
-
-```
-node scripts/install.mjs ../my-site --palette ocean
-```
-
-It copies `shared-ui.min.css` and `shared-ui.js` to `vendor/shared-ui/`, writes `vendor/shared-ui/head.html` (the snippet below), and adds or updates a block in the site's `AGENTS.md` between `<!-- shared-ui:start -->` and `<!-- shared-ui:end -->`. Re-run the same command to update a site. Do not hand-edit that block or the vendored folder; both are overwritten.
-
-The remaining steps are what the installer sets up, or what to do by hand:
-
-1. Copy `dist/shared-ui.min.css` and `dist/shared-ui.js` into the site, for example `vendor/shared-ui/`. Do not edit them there.
-2. In every page's `<head>`, in this order (the installer's `head.html` has this):
-
-```html
-<script>try{var t=localStorage.getItem("shared-ui-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="/vendor/shared-ui/shared-ui.min.css">
-<link rel="stylesheet" href="/css/site.css">   <!-- site-only styles, AFTER the kit -->
-<script src="/vendor/shared-ui/shared-ui.js" defer></script>
-```
-
-3. Choose the palette on the root tag. This is the only place a palette is chosen:
-
-```html
-<html lang="en">                      <!-- teal, the default -->
-<html lang="en" data-palette="ocean"> <!-- blue -->
-<html lang="en" data-palette="rose">  <!-- rose -->
-```
-
-Sites that should match each other use the same value. Do not build a palette picker per site unless asked; `SharedUI.setPalette()` exists if one is wanted.
-
-### Rules for site code
-
-- **Colors only from tokens.** Write `color: var(--text-body)`, `background: var(--surface)`, `border: 1px solid var(--border)`, `var(--primary)` for the accent. Never hex, `rgb()` or named colors, and never redefine a token (`--primary: ...`) in the site. Redefining a token breaks dark mode, the palettes and the match with other sites.
-- **Text on the accent color** uses `var(--on-primary)`, not white.
-- **Use kit classes first** (`.button`, `.card`, `.tag`, `.table`, `.modal`, ...). Add site CSS only for things the kit lacks, in `site.css`, built from tokens (`--space-*`, `--radius-*`, `--shadow-*`, `--text-*`).
-- **Spacing, radius, fonts** also come from tokens, so sites share density and shape, not only color.
-- **Dark mode** needs no extra CSS if the two rules above are followed. Do not add `@media (prefers-color-scheme)` rules for colors.
-- **Theme key:** the light/dark choice is saved per origin. Sites on the same origin (for example all under `mauldev13.github.io`) share it if they use the same key. To share with an existing site that uses `theme`, put `data-theme-key="theme"` on `<html>` and use `"theme"` in the pre-paint snippet.
-- **Missing something?** (a component, a color, a palette) Do not patch it in the site. Add it here in shared-ui (`css/themes.css` for a palette), rebuild, then re-copy `dist/` into the sites. A one-off local style is fine only if it is truly site-specific, and it still uses tokens.
-
-### Check before finishing a site change
-
-- `grep` the site's own CSS for `#[0-9a-fA-F]{3,8}`, `rgb(`, `hsl(`: there should be no color literals.
-- Open the page with `data-theme="dark"` and with each palette; text must stay readable and nothing may stay light-only.
-
-### The rules block that sites receive
-
-It lives in `templates/site-agents.md` (placeholders `{{PALETTE}}` and `{{DIR}}` are filled in by the installer). **To change the rules for every site, edit that file**, then re-run the installer in each site. Keep it short and in sync with the "Rules for site code" list above. Do not duplicate it here.
-
-### Changing the installer
-
-`scripts/install.mjs` must stay dependency-free (Node 18+, built-ins only). It fetches all files before writing anything, never writes outside the target project (`--dir` must be relative and cannot contain `..`), and only replaces its own marked block in `AGENTS.md`. After changing it, test on a throwaway folder: a fresh project, a project with an existing `AGENTS.md`, and a second run (the block must be replaced, not duplicated).
-
 ## Adding a component
 
 1. Create `css/components/name.css`, with a comment at the top showing the markup and modifiers.

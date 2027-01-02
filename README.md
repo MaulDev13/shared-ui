@@ -77,7 +77,7 @@ To freeze a version, copy the three files from `dist/` into your own project (fo
 | `scripts/install.mjs` | Installer. Copies the kit into another project, writes its `<head>` snippet and the `AGENTS.md` block. |
 | `templates/site-agents.md` | The rules block the installer adds to a site's `AGENTS.md`. Edit it here to change the rules for every site. |
 | `dist/` | The built files that sites load. Generated, do not edit by hand. |
-| `AGENTS.md` | Rules for AI agents and contributors in this repo, plus a ready-to-paste block that keeps sites using the vendored kit on the same palette. |
+| `AGENTS.md` | Rules and structure for AI agents and contributors working in this repo. |
 | `index.html` | Demo page showing every component. |
 | `fragments/table.html` | A piece of HTML the demo loads with HTMX. Only used by the demo. |
 | `package.json` | Name, version and the `npm run build` command. |
