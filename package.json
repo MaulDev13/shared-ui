@@ -4,6 +4,9 @@
 	"description": "Framework-independent UI kit in plain HTML, CSS and JS, built for HTMX.",
 	"license": "MIT",
 	"type": "module",
+	"bin": {
+		"shared-ui": "scripts/install.mjs"
+	},
 	"scripts": {
 		"build": "node scripts/build.mjs"
 	},

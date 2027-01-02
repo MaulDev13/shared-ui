@@ -16,6 +16,8 @@ css/components/*.css    one file per component
 js/shared-ui.js         the only script (theme, palette, accordion, dropdown, table, modal, tabs, toast)
 css/print.css           print rules, listed LAST in the build so they win over components
 scripts/build.mjs       joins css/ and js/ into dist/
+scripts/install.mjs     copies dist/ into another project (npx github:MaulDev13/shared-ui#branch)
+templates/              rules block the installer writes into a site's AGENTS.md
 dist/                   BUILT output, committed because GitHub Pages serves it
 index.html              demo of every component
 fragments/              HTML snippets the demo loads with HTMX

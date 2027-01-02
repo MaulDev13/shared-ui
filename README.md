@@ -27,26 +27,35 @@ Then add classes:
 <span class="tag tag--primary">New</span>
 ```
 
-There is nothing to install. The URLs serve the latest `main`, so every site updates when you push. Site CSS goes after the kit's `<link>`. For a palette other than teal, set it on the root tag: `<html data-palette="ocean">`.
+These URLs serve the latest `main`, so every site updates when you push. Site CSS goes after the kit's `<link>`. For a palette other than teal, set it on the root tag: `<html data-palette="ocean">`.
 
-To freeze a version instead, copy `shared-ui.min.css` and `shared-ui.js` from `dist/` into the project and link those.
+## Or: copy it into the project (one command)
 
-### Keep sites consistent (optional)
+Use this when a site should keep its own copy and update only when you choose. In the project folder:
 
-Paste this into the site's `AGENTS.md` so an AI agent or teammate stays on the kit:
-
-```markdown
-## UI: shared-ui
-
-This site links shared-ui from https://mauldev13.github.io/shared-ui/dist/ (source: github.com/MaulDev13/shared-ui).
-
-- Use shared-ui classes first (`.button`, `.card`, `.tag`, `.table`, `.modal`, `.field`, ...). Examples: README.md and index.html in the shared-ui repo.
-- Colors, spacing, radius, fonts and shadows come only from tokens: `var(--primary)`, `var(--surface)`, `var(--text-body)`, `var(--space-md)`. Text on the accent color uses `var(--on-primary)`.
-- No hex, `rgb()` or `hsl()` colors and no redefined tokens in site CSS. Dark mode then works with no extra CSS.
-- Site-only CSS goes in its own file, loaded after the kit.
-- Missing a component or palette? Add it to shared-ui, not to this site.
-- Palette is set only on the `<html>` tag (`data-palette`). Keep it the same as the sibling sites.
 ```
+npx github:MaulDev13/shared-ui#main
+npx github:MaulDev13/shared-ui#my-branch --palette ocean
+```
+
+The part after `#` is the branch. npx comes with Node, so nothing else is needed. The command:
+
+- copies `shared-ui.min.css` and `shared-ui.js` into `vendor/shared-ui/`,
+- saves the `<head>` snippet (pointing at those files) to `vendor/shared-ui/head.html` and prints it,
+- adds a rules block to the project's `AGENTS.md`, between `<!-- shared-ui:start -->` and `<!-- shared-ui:end -->`, so AI agents stay on the kit's tokens and classes. The rest of the file is kept.
+
+**To update, run the same command again.** It overwrites `vendor/shared-ui/` and the marked block, and nothing else.
+
+| Option | Meaning |
+| --- | --- |
+| `--palette ocean` | `teal` (default), `ocean` or `rose`. Used in the snippet and `AGENTS.md`. |
+| `--dir assets/ui` | Folder inside the project (default `vendor/shared-ui`). |
+| `--no-agents` | Do not touch the project's `AGENTS.md`. |
+
+From a clone of this repo, `node scripts/install.mjs ../my-site` does the same with your local `dist/`. Either way, the branch must have an up-to-date `dist/` (run `npm run build` and commit it).
+
+Sites that use the Pages link can get the same rules by copying `templates/site-agents.md` into their `AGENTS.md` and filling in the `{{...}}` placeholders.
+
 ## What's in the repo
 
 | Path | What it is |
@@ -58,11 +67,13 @@ This site links shared-ui from https://mauldev13.github.io/shared-ui/dist/ (sour
 | `css/print.css` | Print rules: white page, hides navigation, keeps cards whole, opens accordions. Loaded last. |
 | `js/shared-ui.js` | The only script: theme toggle, palette switch, accordion, nav dropdown, table sort and select, modal, tabs, toast. |
 | `scripts/build.mjs` | Build script. Joins everything in `css/` and `js/` into `dist/`. |
+| `scripts/install.mjs` | Installer behind `npx github:MaulDev13/shared-ui`. Copies `dist/` into a project, writes the `<head>` snippet and the `AGENTS.md` block. |
+| `templates/site-agents.md` | The rules block the installer writes into a site's `AGENTS.md`. Edit it here to change the rules for every site. |
 | `dist/` | The built files that sites load. Generated, do not edit by hand. |
 | `AGENTS.md` | Rules and structure for AI agents and contributors working in this repo. |
 | `index.html` | Demo page showing every component. |
 | `fragments/table.html` | A piece of HTML the demo loads with HTMX. Only used by the demo. |
-| `package.json` | Name, version and the `npm run build` command. |
+| `package.json` | Name, version, the `npm run build` command, and the `bin` entry that makes `npx` run the installer. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 | `LICENSE` | MIT. |
 
